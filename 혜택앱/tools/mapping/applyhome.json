@@ -1,0 +1,53 @@
+{
+  "_note": "필드 이름은 2026-12-17에 공식 명세(infuser.odcloud.kr stages/37000)로 확인했어요. 실제 응답 값은 인증키가 생긴 뒤 python tools/doctor.py 로 한 번 더 봐야 해요. SUPLY_HSHLDCO 는 일반공급, SPSPLY_HSHLDCO 는 특별공급 세대수라 둘을 더해요. LTTOT_TOP_AMOUNT 는 분양최고금액(만원).",
+  "source": {
+    "id": "applyhome",
+    "name": "한국부동산원 청약홈 분양정보",
+    "url": "https://www.data.go.kr/data/15098547/openapi.do"
+  },
+  "endpoints": {
+    "detail": { "url": "https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/getAPTLttotPblancDetail", "params": {}, "page_param": "page", "size_param": "perPage", "size": 100, "item_keys": ["data"], "format": "json",
+      "since_param": "cond[RCRIT_PBLANC_DE::GTE]", "since_days": 60 },
+    "models": { "url": "https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/getAPTLttotPblancMdl", "params": {}, "page_param": "page", "size_param": "perPage", "size": 100, "item_keys": ["data"], "format": "json",
+      "id_param": "cond[HOUSE_MANAGE_NO::EQ]" },
+    "remainder": { "url": "https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/getRemndrLttotPblancDetail", "params": {}, "page_param": "page", "size_param": "perPage", "size": 100, "item_keys": ["data"], "format": "json",
+      "since_param": "cond[RCRIT_PBLANC_DE::GTE]", "since_days": 60 },
+    "optional": { "url": "https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/getOPTLttotPblancDetail", "params": {}, "page_param": "page", "size_param": "perPage", "size": 100, "item_keys": ["data"], "format": "json",
+      "since_param": "cond[RCRIT_PBLANC_DE::GTE]", "since_days": 60 }
+  },
+  "fields": {
+    "houseNo": ["HOUSE_MANAGE_NO"],
+    "pblancNo": ["PBLANC_NO"],
+    "name": ["HOUSE_NM"],
+    "sido": ["SUBSCRPT_AREA_CODE_NM"],
+    "address": ["HSSPLY_ADRES"],
+    "households": ["TOT_SUPLY_HSHLDCO"],
+    "noticeDate": ["RCRIT_PBLANC_DE"],
+    "winnerDate": ["PRZWNER_PRESNATN_DE"],
+    "homepage": ["HMPG_ADRES"],
+    "noticeUrl": ["PBLANC_URL"],
+    "contract": [["CNTRCT_CNCLS_BGNDE"], ["CNTRCT_CNCLS_ENDDE"]],
+    "moveIn": ["MVN_PREARNGE_YM"],
+    "phone": ["MDHS_TELNO"],
+    "developer": ["BSNS_MBY_NM"],
+    "builder": ["CNSTRCT_ENTRPS_NM"],
+    "general": [["GNRL_RCEPT_BGNDE", "SUBSCRPT_RCEPT_BGNDE"], ["GNRL_RCEPT_ENDDE", "SUBSCRPT_RCEPT_ENDDE"]],
+    "special": [["SPSPLY_RCEPT_BGNDE"], ["SPSPLY_RCEPT_ENDDE"]],
+    "rank1Area": [["GNRL_RNK1_CRSPAREA_RCPTDE"], ["GNRL_RNK1_CRSPAREA_ENDDE"]],
+    "rank1Gg": [["GNRL_RNK1_ETC_GG_RCPTDE"], ["GNRL_RNK1_ETC_GG_ENDDE"]],
+    "rank1Etc": [["GNRL_RNK1_ETC_AREA_RCPTDE"], ["GNRL_RNK1_ETC_AREA_ENDDE"]],
+    "rank2Area": [["GNRL_RNK2_CRSPAREA_RCPTDE"], ["GNRL_RNK2_CRSPAREA_ENDDE"]],
+    "rank2Gg": [["GNRL_RNK2_ETC_GG_RCPTDE"], ["GNRL_RNK2_ETC_GG_ENDDE"]],
+    "rank2Etc": [["GNRL_RNK2_ETC_AREA_RCPTDE"], ["GNRL_RNK2_ETC_AREA_ENDDE"]],
+    "speculative": ["SPECLT_RDN_EARTH_AT"],
+    "adjust": ["MDAT_TRGET_AREA_SECD"],
+    "priceCap": ["PARCPRC_ULS_AT"],
+    "publicLand": ["PUBLIC_HOUSE_EARTH_AT"],
+    "kindName": ["HOUSE_DTL_SECD_NM", "HOUSE_SECD_NM"],
+    "modelHouseholds": ["SUPLY_HSHLDCO"],
+    "modelSpecial": ["SPSPLY_HSHLDCO"],
+    "modelType": ["HOUSE_TY"],
+    "modelPrice": ["LTTOT_TOP_AMOUNT"]
+  },
+  "kind_words": { "private": ["민영"], "public": ["국민", "공공"] }
+}

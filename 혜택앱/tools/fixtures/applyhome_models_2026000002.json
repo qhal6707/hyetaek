@@ -1,0 +1,5 @@
+{"_TEST_ONLY": true, "page": 1, "perPage": 100, "totalCount": 2, "currentCount": 2,
+ "data": [
+  {"HOUSE_MANAGE_NO": "2026000002", "HOUSE_TY": "059.9800A", "SUPLY_HSHLDCO": 120},
+  {"HOUSE_MANAGE_NO": "2026000002", "HOUSE_TY": "084.9700B", "SUPLY_HSHLDCO": "80"}
+ ]}

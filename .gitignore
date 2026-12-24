@@ -1,0 +1,7 @@
+혜택앱/data/
+혜택앱/dist/
+__pycache__/
+logs/
+cache/
+raw/
+*.tmp

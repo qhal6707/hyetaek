@@ -1,0 +1,34 @@
+{
+  "_note": "주소와 상세 주소는 공식 명세로 확인했지만 응답 필드 이름은 명세에 없어 아직 추정이에요(15090532). 인증키가 생긴 뒤 python tools/doctor.py --only welfare_central 로 확인하세요.",
+  "source": {
+    "id": "welfare_central",
+    "name": "한국사회보장정보원 중앙부처 복지서비스 정보",
+    "url": "https://www.data.go.kr/data/15090532/openapi.do"
+  },
+  "endpoints": {
+    "list": { "url": "https://apis.data.go.kr/B554287/NationalWelfareInformationsV001/NationalWelfarelistV001", "params": { "callTp": "L", "srchKeyCode": "001" }, "page_param": "pageNo", "size_param": "numOfRows", "size": 100, "item_keys": ["servList", "item"], "format": "auto" },
+    "detail": { "url": "https://apis.data.go.kr/B554287/NationalWelfareInformationsV001/NationalWelfaredetailedV001", "params": { "callTp": "D" }, "id_param": "servId", "item_keys": ["wantedDtl", "item"], "format": "auto" }
+  },
+  "detail_limit": 500,
+  "fields": {
+    "id": ["servId"],
+    "name": ["servNm"],
+    "agency": ["jurMnofNm", "jurOrgNm"],
+    "summary": ["servDgst"],
+    "detailUrl": ["servDtlLink"],
+    "phone": ["rprsCtadr"],
+    "online": ["onapPsbltYn"],
+    "modified": ["svcfrstRegTs", "lastModYmd"],
+    "target": ["tgtrDtlCn"],
+    "criteria": ["slctCritCn"],
+    "content": ["alwServCn"],
+    "how": ["applmetList", "aplyMtdCn"],
+    "categories": ["trgterIndvdlArray", "trgterIndvdlNmArray"]
+  },
+  "hard_tags_from_categories": false,
+  "categories": {
+    "_note": "대상특성 분류 → 태그. 분류는 '관심 대상' 표시라 자격 조건이 아닐 수 있어 기본은 쓰지 않음(hard_tags_from_categories=false).",
+    "household": { "다문화·탈북민": ["multicultural"], "다자녀": ["multi_child"], "한부모·조손": ["single_parent", "grandparent"] },
+    "status": { "장애인": ["disabled"], "보훈대상자": ["veteran"] }
+  }
+}

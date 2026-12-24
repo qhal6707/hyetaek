@@ -1,0 +1,22 @@
+{
+  "_note": "엔드포인트와 필드 이름은 2026-12-17에 공식 명세(infuser.odcloud.kr stages/36148)로 확인했어요. 응답에 단지 이름·지역이 없어 같은 실행의 공고 목록에서 채웁니다. 별도 활용신청(15098905)이 필요해요. 결과는 '지난 공고의 최저·평균 가점' 사실 표시에만 써요(당첨 가능성 계산 금지).",
+  "source": {
+    "id": "winscore",
+    "name": "한국부동산원 청약홈 청약접수 경쟁률 및 특별공급 신청현황 조회 서비스",
+    "url": "https://www.data.go.kr/data/15098905/openapi.do"
+  },
+  "endpoints": {
+    "score": { "url": "https://api.odcloud.kr/api/ApplyhomeInfoCmpetRtSvc/v1/getAptLttotPblancScore", "params": {}, "page_param": "page", "size_param": "perPage", "size": 500, "item_keys": ["data"], "format": "auto" }
+  },
+  "fields": {
+    "houseNo": ["HOUSE_MANAGE_NO", "houseManageNo"],
+    "pblancNo": ["PBLANC_NO", "pblancNo"],
+    "name": ["HOUSE_NM", "houseNm"],
+    "sido": ["SUBSCRPT_AREA_CODE_NM", "AREA_NM", "SIDO_NM"],
+    "type": ["HOUSE_TY", "HOUSE_TYPE", "houseTy"],
+    "kind": ["RESIDE_SENM", "RESIDE_SECD_NM", "RESIDNT_PRIOR_SENM", "SUPLY_AREA_NM"],
+    "min": ["LWET_SCORE", "MIN_SCORE", "LWST_SCORE"],
+    "avg": ["AVRG_SCORE", "AVG_SCORE"],
+    "max": ["TOP_SCORE", "MAX_SCORE", "HGHST_SCORE"]
+  }
+}

@@ -1,0 +1,6 @@
+# 실제 API 원본·상세 캐시·호출 로그는 저장소에 올리지 않는다
+raw/
+cache/
+logs/
+__pycache__/
+*.tmp

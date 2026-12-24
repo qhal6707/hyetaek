@@ -1,0 +1,16 @@
+# 깃허브 서버에서 공공데이터에 접속이 되는지 한 번 보는 시험(출시하기가 부른다). 출처마다 몇 건만 받고 아무것도 올리지 않는다.
+name: 접속 시험
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          PYTHONUTF8: "1"
+        run: python3 혜택앱/tools/doctor.py --only gov24,welfare_local,applyhome

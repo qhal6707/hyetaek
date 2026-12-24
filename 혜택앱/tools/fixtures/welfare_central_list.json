@@ -1,0 +1,5 @@
+{"_TEST_ONLY": true, "response": {"header": {"resultCode": "00", "resultMsg": "NORMAL SERVICE."},
+ "body": {"totalCount": 2, "pageNo": 1, "numOfRows": 100, "items": {"item": [
+  {"servId": "WLF001", "servNm": "시험용 긴급 생계 지원", "jurMnofNm": "보건복지부", "servDgst": "시험용 요약: 위기 가구 생계비", "servDtlLink": "https://www.example.go.kr/wlf/WLF001", "onapPsbltYn": "Y", "svcfrstRegTs": "20260301", "trgterIndvdlArray": "저소득"},
+  {"servId": "WLF002", "servNm": "시험용 장애인 연금", "jurMnofNm": "보건복지부", "servDgst": "시험용 요약", "servDtlLink": "https://www.example.go.kr/wlf/WLF002", "onapPsbltYn": "N", "svcfrstRegTs": "20260401", "trgterIndvdlArray": "장애인"}
+ ]}}}}

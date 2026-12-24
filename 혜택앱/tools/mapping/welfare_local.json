@@ -1,0 +1,39 @@
+{
+  "_note": "필드 이름은 2026-12-17에 data.go.kr 15108347 의 공식 명세로 확인했어요. inqNum 은 전화번호가 아니라 조회수라 쓰지 않아요. 문의처는 상세의 inqplCtadrList 안에 있어요. 실제 응답 모양은 인증키가 생긴 뒤 python tools/doctor.py 로 확인하세요.",
+  "source": {
+    "id": "welfare_local",
+    "name": "한국사회보장정보원 지자체 복지서비스 정보",
+    "url": "https://www.data.go.kr/data/15108347/openapi.do"
+  },
+  "endpoints": {
+    "list": { "url": "https://apis.data.go.kr/B554287/LocalGovernmentWelfareInformations/LcgvWelfarelist", "params": {}, "page_param": "pageNo", "size_param": "numOfRows", "size": 100, "item_keys": ["servList", "item"], "format": "auto" },
+    "detail": { "url": "https://apis.data.go.kr/B554287/LocalGovernmentWelfareInformations/LcgvWelfaredetailed", "params": {}, "id_param": "servId", "item_keys": ["wantedDtl", "item"], "format": "auto" }
+  },
+  "detail_limit": 800,
+  "fields": {
+    "id": ["servId"],
+    "name": ["servNm"],
+    "sido": ["ctpvNm"],
+    "sigungu": ["sggNm"],
+    "dept": ["bizChrDeptNm"],
+    "summary": ["servDgst"],
+    "detailUrl": ["servDtlLink"],
+    "phone": ["inqplCtadrList", "rprsCtadr"],
+    "docs": ["basfrmList"],
+    "howName": ["aplyMtdNm"],
+    "start": ["enfcBgngYmd"],
+    "end": ["enfcEndYmd"],
+    "modified": ["lastModYmd"],
+    "target": ["sprtTrgtCn", "tgtrDtlCn"],
+    "criteria": ["slctCritCn"],
+    "content": ["alwServCn"],
+    "how": ["aplyMtdCn", "applmetList"],
+    "categories": ["trgterIndvdlNmArray", "trgterIndvdlArray"]
+  },
+  "online_words": ["온라인", "인터넷", "복지로"],
+  "hard_tags_from_categories": false,
+  "categories": {
+    "household": { "다문화·탈북민": ["multicultural"], "다자녀": ["multi_child"], "한부모·조손": ["single_parent", "grandparent"] },
+    "status": { "장애인": ["disabled"], "보훈대상자": ["veteran"] }
+  }
+}

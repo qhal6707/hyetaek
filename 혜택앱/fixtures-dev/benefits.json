@@ -1,0 +1,1356 @@
+[
+ {
+  "id": "gov24:TEST001",
+  "source": "gov24",
+  "name": "[시험용] 청년 월세 한시 지원",
+  "agency": "가상주거부",
+  "summary": "무주택 청년에게 월세 일부를 12개월 동안 지원해요. 시험용 예시 문장이에요.",
+  "targetText": "(시험용 원문) 무주택 청년에게 월세 일부를 12개월 동안 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 만 19세~34세 무주택 청년. 기준 중위소득 60% 이하 가구. 재산 기준 1억 원 이하를 반드시 충족해야 하며, 주택 소유자는 제외돼요. 신청일 현재 해당 시·군·구 거주 6개월 이상, 2026-12-20까지 신청.",
+  "contentText": "(시험용 원문) 지원내용: 무주택 청년에게 월세 일부를 12개월 동안 지원해요. 시험용 예시 문장이에요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/1",
+  "detailUrl": "https://example.invalid/detail/1",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-11-01",
+   "end": "2026-12-20",
+   "raw": "2026-11-01 ~ 2026-12-20"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 34,
+   "gender": null,
+   "incomeBands": [
+    "b50",
+    "b75",
+    "b100"
+   ],
+   "household": [
+    "no_house"
+   ],
+   "status": []
+  },
+  "textRestrictions": [
+   "재산"
+  ],
+  "modified": "2026-11-20",
+  "docsText": "1. 신분증\n2. 주민등록등본\n3. 임대차계약서 사본\n4. 월세 이체 내역(최근 3개월)\n5. 소득 확인 서류"
+ },
+ {
+  "id": "welfare_local:TEST002",
+  "source": "welfare_local",
+  "name": "[시험용] 경기 청년 기본소득",
+  "agency": "경기도 가상청년과",
+  "summary": "만 24세 청년에게 분기별 지역화폐를 지급해요.",
+  "targetText": "(시험용 원문) 만 24세 청년에게 분기별 지역화폐를 지급해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 24~24세. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 만 24세 청년에게 분기별 지역화폐를 지급해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/2",
+  "detailUrl": "https://example.invalid/detail/2",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": "경기도",
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 24,
+   "ageMax": 24,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_local:TEST003",
+  "source": "welfare_local",
+  "name": "[시험용] 서울 청년 교통비 환급",
+  "agency": "서울특별시 가상교통과",
+  "summary": "서울 거주 청년의 대중교통비 일부를 돌려줘요.",
+  "targetText": "(시험용 원문) 서울 거주 청년의 대중교통비 일부를 돌려줘요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 19~34세. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 서울 거주 청년의 대중교통비 일부를 돌려줘요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/3",
+  "detailUrl": "https://example.invalid/detail/3",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "raw": "2026-12-01 ~ 2027-01-31"
+  },
+  "region": {
+   "sido": "서울특별시",
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 34,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_local:TEST004",
+  "source": "welfare_local",
+  "name": "[시험용] 수원시 출산 축하금",
+  "agency": "경기도 수원시 가상복지과",
+  "summary": "수원시에서 아이를 낳은 가정에 축하금을 드려요.",
+  "targetText": "(시험용 원문) 수원시에서 아이를 낳은 가정에 축하금을 드려요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 수원시에서 아이를 낳은 가정에 축하금을 드려요.",
+  "howText": "(시험용 원문) 주민센터를 방문해 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": null,
+  "detailUrl": "https://example.invalid/detail/4",
+  "phone": "000-0000-0000",
+  "online": false,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": "경기도",
+   "sigungu": "수원시"
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": [
+    "birth"
+   ]
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "gov24:TEST005",
+  "source": "gov24",
+  "name": "[시험용] 국민 취업 디딤돌",
+  "agency": "가상고용부",
+  "summary": "구직 중인 청년과 중장년에게 상담·훈련·수당을 지원해요.",
+  "targetText": "(시험용 원문) 구직 중인 청년과 중장년에게 상담·훈련·수당을 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 15~69세. 기준 중위소득 구간 제한이 있어요. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 구직 중인 청년과 중장년에게 상담·훈련·수당을 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/5",
+  "detailUrl": "https://example.invalid/detail/5",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-01-02",
+   "end": "2026-12-31",
+   "raw": "2026-01-02 ~ 2026-12-31"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 15,
+   "ageMax": 69,
+   "gender": null,
+   "incomeBands": [
+    "b50",
+    "b75",
+    "b100"
+   ],
+   "household": [],
+   "status": [
+    "jobseeker",
+    "youth"
+   ]
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "gov24:TEST006",
+  "source": "gov24",
+  "name": "[시험용] 근로자 휴가 지원",
+  "agency": "가상문화부",
+  "summary": "일하는 사람의 국내 여행 경비 일부를 적립해 줘요.",
+  "targetText": "(시험용 원문) 일하는 사람의 국내 여행 경비 일부를 적립해 줘요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 일하는 사람의 국내 여행 경비 일부를 적립해 줘요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/6",
+  "detailUrl": "https://example.invalid/detail/6",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": [
+    "worker"
+   ]
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "gov24:TEST007",
+  "source": "gov24",
+  "name": "[시험용] 가을 문화 바우처",
+  "agency": "가상문화부",
+  "summary": "지난 신청 기간이 끝난 예시예요.",
+  "targetText": "(시험용 원문) 지난 신청 기간이 끝난 예시예요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 19~64세. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 지난 신청 기간이 끝난 예시예요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/7",
+  "detailUrl": "https://example.invalid/detail/7",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-09-01",
+   "end": "2026-11-30",
+   "raw": "2026-09-01 ~ 2026-11-30"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 64,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_central:TEST008",
+  "source": "welfare_central",
+  "name": "[시험용] 생활 안정 긴급 지원",
+  "agency": "가상복지부",
+  "summary": "갑작스러운 위기 상황의 가구에 생계비를 지원해요.",
+  "targetText": "(시험용 원문) 갑작스러운 위기 상황의 가구에 생계비를 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 갑작스러운 위기 상황의 가구에 생계비를 지원해요.",
+  "howText": "(시험용 원문) 주민센터를 방문해 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": null,
+  "detailUrl": "https://example.invalid/detail/8",
+  "phone": "000-0000-0000",
+  "online": false,
+  "deadline": {
+   "type": "unknown",
+   "start": null,
+   "end": null,
+   "raw": "예산 소진 시까지"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_central:TEST009",
+  "source": "welfare_central",
+  "name": "[시험용] 한부모 가족 양육비",
+  "agency": "가상가족부",
+  "summary": "한부모 가족에게 아동 양육비를 지원해요.",
+  "targetText": "(시험용 원문) 한부모 가족에게 아동 양육비를 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 기준 중위소득 구간 제한이 있어요. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 한부모 가족에게 아동 양육비를 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/9",
+  "detailUrl": "https://example.invalid/detail/9",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [
+    "b50",
+    "b75"
+   ],
+   "household": [
+    "single_parent"
+   ],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_central:TEST010",
+  "source": "welfare_central",
+  "name": "[시험용] 기초 생계 보장",
+  "agency": "가상복지부",
+  "summary": "생계가 어려운 가구에 생계급여를 지원해요.",
+  "targetText": "(시험용 원문) 생계가 어려운 가구에 생계급여를 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 기준 중위소득 구간 제한이 있어요. 기초생활 기준을 확인해요. 재산 기준을 확인해요.",
+  "contentText": "(시험용 원문) 지원내용: 생계가 어려운 가구에 생계급여를 지원해요.",
+  "howText": "(시험용 원문) 주민센터를 방문해 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": null,
+  "detailUrl": "https://example.invalid/detail/10",
+  "phone": "000-0000-0000",
+  "online": false,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [
+    "b50"
+   ],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [
+   "기초생활",
+   "재산"
+  ],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_local:TEST011",
+  "source": "welfare_local",
+  "name": "[시험용] 부산 청년 정착 지원",
+  "agency": "부산광역시 가상청년과",
+  "summary": "부산에 정착하는 청년에게 정착금을 드려요.",
+  "targetText": "(시험용 원문) 부산에 정착하는 청년에게 정착금을 드려요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 19~39세. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 부산에 정착하는 청년에게 정착금을 드려요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/11",
+  "detailUrl": "https://example.invalid/detail/11",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-12-01",
+   "end": "2026-12-28",
+   "raw": "2026-12-01 ~ 2026-12-28"
+  },
+  "region": {
+   "sido": "부산광역시",
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 39,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_local:TEST012",
+  "source": "welfare_local",
+  "name": "[시험용] 경기 청년 면접 수당",
+  "agency": "경기도 가상일자리과",
+  "summary": "면접을 본 경기도 청년에게 면접 수당을 지원해요.",
+  "targetText": "(시험용 원문) 면접을 본 경기도 청년에게 면접 수당을 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 18~39세. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 면접을 본 경기도 청년에게 면접 수당을 지원해요.",
+  "howText": "(시험용 원문) 주민센터를 방문해 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": null,
+  "detailUrl": "https://example.invalid/detail/12",
+  "phone": "000-0000-0000",
+  "online": false,
+  "deadline": {
+   "type": "date",
+   "start": "2026-11-15",
+   "end": "2026-12-12",
+   "raw": "2026-11-15 ~ 2026-12-12"
+  },
+  "region": {
+   "sido": "경기도",
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 18,
+   "ageMax": 39,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": "신분증, 구직 활동 증명서, 면접 확인서, 통장 사본"
+ },
+ {
+  "id": "welfare_local:TEST013",
+  "source": "welfare_local",
+  "name": "[시험용] 다자녀 가정 공과금 감면",
+  "agency": "경기도 가상가족과",
+  "summary": "셋째 이상 자녀를 둔 가정의 공과금을 깎아 줘요.",
+  "targetText": "(시험용 원문) 셋째 이상 자녀를 둔 가정의 공과금을 깎아 줘요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 셋째 이상 자녀를 둔 가정의 공과금을 깎아 줘요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/13",
+  "detailUrl": "https://example.invalid/detail/13",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": "경기도",
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [],
+   "household": [
+    "multi_child"
+   ],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_central:TEST014",
+  "source": "welfare_central",
+  "name": "[시험용] 어르신 일자리 연계",
+  "agency": "가상복지부",
+  "summary": "만 65세 이상 어르신에게 일자리를 연결해 드려요.",
+  "targetText": "(시험용 원문) 만 65세 이상 어르신에게 일자리를 연결해 드려요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 65~세. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 만 65세 이상 어르신에게 일자리를 연결해 드려요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/14",
+  "detailUrl": "https://example.invalid/detail/14",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 65,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": [
+    "senior"
+   ]
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": "신분증, 주민등록등본"
+ },
+ {
+  "id": "scholar:TEST015",
+  "source": "scholar",
+  "name": "[시험용] 가상 대학 장학금",
+  "agency": "가상장학재단",
+  "summary": "대학생에게 학기별 등록금 일부를 지원해요.",
+  "targetText": "(시험용 원문) 대학생에게 학기별 등록금 일부를 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 대학생에게 학기별 등록금 일부를 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/15",
+  "detailUrl": "https://example.invalid/detail/15",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-12-01",
+   "end": "2027-01-10",
+   "raw": "2026-12-01 ~ 2027-01-10"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": [
+    "student"
+   ]
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "youth:TEST016",
+  "source": "youth",
+  "name": "[시험용] 청년 마음 건강 바우처",
+  "agency": "가상보건부",
+  "summary": "청년에게 심리 상담 서비스를 지원해요.",
+  "targetText": "(시험용 원문) 청년에게 심리 상담 서비스를 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 19~39세. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 청년에게 심리 상담 서비스를 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/16",
+  "detailUrl": "https://example.invalid/detail/16",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "unknown",
+   "start": null,
+   "end": null,
+   "raw": "예산 소진 시까지"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 39,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "gov24:TEST017",
+  "source": "gov24",
+  "name": "[시험용] 무주택 가구 주거 안정 바우처",
+  "agency": "가상주거부",
+  "summary": "무주택 가구에 주거비 일부를 바우처로 지원해요.",
+  "targetText": "(시험용 원문) 무주택 가구에 주거비 일부를 바우처로 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 기준 중위소득 구간 제한이 있어요. 재산 기준을 확인해요.",
+  "contentText": "(시험용 원문) 지원내용: 무주택 가구에 주거비 일부를 바우처로 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/17",
+  "detailUrl": "https://example.invalid/detail/17",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-12-15",
+   "end": "2027-02-27",
+   "raw": "2026-12-15 ~ 2027-02-27"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [
+    "b50",
+    "b75",
+    "b100"
+   ],
+   "household": [
+    "no_house"
+   ],
+   "status": []
+  },
+  "textRestrictions": [
+   "재산"
+  ],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "gov24:TEST018",
+  "source": "gov24",
+  "name": "[시험용] 여성 경력 이음 지원",
+  "agency": "가상고용부",
+  "summary": "경력이 끊긴 여성에게 직업훈련과 취업 연계를 지원해요.",
+  "targetText": "(시험용 원문) 경력이 끊긴 여성에게 직업훈련과 취업 연계를 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 20~49세. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 경력이 끊긴 여성에게 직업훈련과 취업 연계를 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/18",
+  "detailUrl": "https://example.invalid/detail/18",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-12-01",
+   "end": "2027-01-15",
+   "raw": "2026-12-01 ~ 2027-01-15"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 20,
+   "ageMax": 49,
+   "gender": "F",
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "gov24:TEST019",
+  "source": "gov24",
+  "name": "[시험용] 남성 육아 참여 교실",
+  "agency": "가상가족부",
+  "summary": "아빠의 육아 참여를 돕는 교육을 운영해요.",
+  "targetText": "(시험용 원문) 아빠의 육아 참여를 돕는 교육을 운영해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 아빠의 육아 참여를 돕는 교육을 운영해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/19",
+  "detailUrl": "https://example.invalid/detail/19",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": "M",
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_central:TEST020",
+  "source": "welfare_central",
+  "name": "[시험용] 근로자 휴가 지원",
+  "agency": "가상문화부",
+  "summary": "중복 예시: 같은 기관·같은 이름이라 하나로 합쳐져야 해요.",
+  "targetText": "(시험용 원문) 중복 예시: 같은 기관·같은 이름이라 하나로 합쳐져야 해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 중복 예시: 같은 기관·같은 이름이라 하나로 합쳐져야 해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/20",
+  "detailUrl": "https://example.invalid/detail/20",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": [
+    "worker"
+   ]
+  },
+  "textRestrictions": [],
+  "modified": "2026-10-01",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_local:TEST021",
+  "source": "welfare_local",
+  "name": "[시험용] 수원시 청년 문화 패스",
+  "agency": "경기도 수원시 가상문화과",
+  "summary": "수원시 청년에게 공연·전시 관람비를 지원해요.",
+  "targetText": "(시험용 원문) 수원시 청년에게 공연·전시 관람비를 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 19~39세. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 수원시 청년에게 공연·전시 관람비를 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/21",
+  "detailUrl": "https://example.invalid/detail/21",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": "경기도",
+   "sigungu": "수원시"
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 39,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_local:TEST022",
+  "source": "welfare_local",
+  "name": "[시험용] 성남시 청년 교통 지원",
+  "agency": "경기도 성남시 가상교통과",
+  "summary": "성남시 청년의 교통비를 지원해요.",
+  "targetText": "(시험용 원문) 성남시 청년의 교통비를 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 19~34세. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 성남시 청년의 교통비를 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/22",
+  "detailUrl": "https://example.invalid/detail/22",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": "경기도",
+   "sigungu": "성남시"
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 34,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "gov24:TEST023",
+  "source": "gov24",
+  "name": "[시험용] 근로 장려 지원금",
+  "agency": "가상세무청",
+  "summary": "일하는 저소득 가구에 장려금을 지급해요.",
+  "targetText": "(시험용 원문) 일하는 저소득 가구에 장려금을 지급해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 기준 중위소득 구간 제한이 있어요. 근로 기준을 확인해요. 재산 기준을 확인해요.",
+  "contentText": "(시험용 원문) 지원내용: 일하는 저소득 가구에 장려금을 지급해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/23",
+  "detailUrl": "https://example.invalid/detail/23",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-05-01",
+   "end": "2027-05-31",
+   "raw": "매년 5월 정기 신청, 기한 후 신청 가능"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [
+    "b50",
+    "b75",
+    "b100"
+   ],
+   "household": [],
+   "status": [
+    "worker"
+   ]
+  },
+  "textRestrictions": [
+   "근로",
+   "재산"
+  ],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "gov24:TEST024",
+  "source": "gov24",
+  "name": "[시험용] 예비 창업 패키지",
+  "agency": "가상창업부",
+  "summary": "예비 창업자에게 사업화 자금을 지원해요.",
+  "targetText": "(시험용 원문) 예비 창업자에게 사업화 자금을 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 ~39세. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 예비 창업자에게 사업화 자금을 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/24",
+  "detailUrl": "https://example.invalid/detail/24",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-12-01",
+   "end": "2026-12-26",
+   "raw": "2026-12-01 ~ 2026-12-26"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": 39,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": [
+    "founder"
+   ]
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": "사업계획서 · 신분증 · 사업자등록 여부 확인서"
+ },
+ {
+  "id": "gov24:TEST025",
+  "source": "gov24",
+  "name": "[시험용] 국가 건강 검진 안내",
+  "agency": "가상건강보험기관",
+  "summary": "정해진 해에 건강검진을 받을 수 있게 안내해요.",
+  "targetText": "(시험용 원문) 정해진 해에 건강검진을 받을 수 있게 안내해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 정해진 해에 건강검진을 받을 수 있게 안내해요.",
+  "howText": "(시험용 원문) 주민센터를 방문해 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": null,
+  "detailUrl": "https://example.invalid/detail/25",
+  "phone": "000-0000-0000",
+  "online": false,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_local:TEST026",
+  "source": "welfare_local",
+  "name": "[시험용] 경기 청년 주거 이사비",
+  "agency": "경기도 가상주거과",
+  "summary": "경기도로 이사한 청년에게 이사비를 지원해요.",
+  "targetText": "(시험용 원문) 경기도로 이사한 청년에게 이사비를 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 19~39세. 거주기간 기준을 확인해요.",
+  "contentText": "(시험용 원문) 지원내용: 경기도로 이사한 청년에게 이사비를 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/26",
+  "detailUrl": "https://example.invalid/detail/26",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-12-15",
+   "end": "2027-01-31",
+   "raw": "2026-12-15 ~ 2027-01-31"
+  },
+  "region": {
+   "sido": "경기도",
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 39,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [
+   "거주기간"
+  ],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_central:TEST027",
+  "source": "welfare_central",
+  "name": "[시험용] 임신 출산 진료비",
+  "agency": "가상건강보험기관",
+  "summary": "임신부에게 진료비 바우처를 지원해요.",
+  "targetText": "(시험용 원문) 임신부에게 진료비 바우처를 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 임신부에게 진료비 바우처를 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/27",
+  "detailUrl": "https://example.invalid/detail/27",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": [
+    "pregnant"
+   ]
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "youth:TEST028",
+  "source": "youth",
+  "name": "[시험용] 청년 자산 형성 적금 매칭",
+  "agency": "가상청년부",
+  "summary": "일하는 청년이 저축하면 같은 금액을 더해 줘요.",
+  "targetText": "(시험용 원문) 일하는 청년이 저축하면 같은 금액을 더해 줘요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 19~34세. 기준 중위소득 구간 제한이 있어요. 건강보험료 기준을 확인해요.",
+  "contentText": "(시험용 원문) 지원내용: 일하는 청년이 저축하면 같은 금액을 더해 줘요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/28",
+  "detailUrl": "https://example.invalid/detail/28",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-11-20",
+   "end": "2026-12-10",
+   "raw": "2026-11-20 ~ 2026-12-10"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 34,
+   "gender": null,
+   "incomeBands": [
+    "b50",
+    "b75",
+    "b100"
+   ],
+   "household": [],
+   "status": [
+    "worker"
+   ]
+  },
+  "textRestrictions": [
+   "건강보험료"
+  ],
+  "modified": "2026-11-20",
+  "docsText": "신분증\n재직 증명서\n소득 금액 증명원"
+ },
+ {
+  "id": "welfare_local:TEST029",
+  "source": "welfare_local",
+  "name": "[시험용] 대구 청년 일자리 수당",
+  "agency": "대구광역시 가상일자리과",
+  "summary": "대구 청년에게 일자리 수당을 지원해요.",
+  "targetText": "(시험용 원문) 대구 청년에게 일자리 수당을 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 19~39세. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 대구 청년에게 일자리 수당을 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/29",
+  "detailUrl": "https://example.invalid/detail/29",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "always",
+   "start": null,
+   "end": null,
+   "raw": "상시 신청"
+  },
+  "region": {
+   "sido": "대구광역시",
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 39,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_central:TEST030",
+  "source": "welfare_central",
+  "name": "[시험용] 에너지 바우처",
+  "agency": "가상에너지부",
+  "summary": "겨울철 난방비를 바우처로 지원해요.",
+  "targetText": "(시험용 원문) 겨울철 난방비를 바우처로 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 차상위 기준을 확인해요.",
+  "contentText": "(시험용 원문) 지원내용: 겨울철 난방비를 바우처로 지원해요.",
+  "howText": "(시험용 원문) 주민센터를 방문해 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": null,
+  "detailUrl": "https://example.invalid/detail/30",
+  "phone": "000-0000-0000",
+  "online": false,
+  "deadline": {
+   "type": "date",
+   "start": "2026-10-01",
+   "end": "2026-12-31",
+   "raw": "2026-10-01 ~ 2026-12-31"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": null,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [
+   "차상위"
+  ],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "gov24:TEST031",
+  "source": "gov24",
+  "name": "[시험용] 청년 도약 상담 오늘 마감",
+  "agency": "가상청년부",
+  "summary": "오늘이 마감인 예시예요. 진로 상담을 지원해요.",
+  "targetText": "(시험용 원문) 오늘이 마감인 예시예요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 19~39세. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 오늘이 마감인 예시예요. 진로 상담을 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/31",
+  "detailUrl": "https://example.invalid/detail/31",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-12-01",
+   "end": "2026-12-09",
+   "raw": "2026-12-01 ~ 2026-12-09"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 39,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": ""
+ },
+ {
+  "id": "welfare_local:TEST032",
+  "source": "welfare_local",
+  "name": "[시험용] 경기 무주택 청년 보증료 지원",
+  "agency": "경기도 가상주거과",
+  "summary": "경기도 무주택 청년의 임차 보증료 일부를 지원해요.",
+  "targetText": "(시험용 원문) 경기도 무주택 청년의 임차 보증료 일부를 지원해요 대상입니다. 실제 제도가 아니에요.",
+  "criteriaText": "(시험용 원문) 선정기준: 나이 19~39세. 기준 중위소득 구간 제한이 있어요. 별도 선정기준 없음.",
+  "contentText": "(시험용 원문) 지원내용: 경기도 무주택 청년의 임차 보증료 일부를 지원해요.",
+  "howText": "(시험용 원문) 온라인으로 신청해요. 필요 서류는 신분증, 주민등록등본이에요.",
+  "applyUrl": "https://example.invalid/apply/32",
+  "detailUrl": "https://example.invalid/detail/32",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-12-01",
+   "end": "2027-03-31",
+   "raw": "2026-12-01 ~ 2027-03-31"
+  },
+  "region": {
+   "sido": "경기도",
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 39,
+   "gender": null,
+   "incomeBands": [
+    "b50",
+    "b75",
+    "b100"
+   ],
+   "household": [
+    "no_house"
+   ],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-11-20",
+  "docsText": "1) 신분증 2) 임대차계약서 3) 무주택 확인서 4) 보증 가입 확인서"
+ },
+ {
+  "id": "gov24:TEST033",
+  "source": "gov24",
+  "name": "[시험용] 청년 내일 저축 계좌",
+  "agency": "가상복지부",
+  "summary": "일하는 청년이 저축하면 같은 금액을 더해 주는 통장이에요. 시험용 예시 문장이에요.",
+  "targetText": "(시험용 원문) 만 19~34세 일하는 청년 중 기준 중위소득 100% 이하 가구.",
+  "criteriaText": "(시험용 원문) 근로·사업 소득이 있어야 하며 재산 기준을 넘으면 제외돼요. 2026-12-11까지 신청.",
+  "contentText": "(시험용 원문) 월 10만 원 저축 시 같은 금액 더해 줌.",
+  "howText": "(시험용 원문) 온라인 신청.",
+  "docsText": "신분증\n근로 소득 증명서\n가족관계증명서",
+  "applyUrl": "https://example.invalid/apply/33",
+  "detailUrl": "https://example.invalid/detail/33",
+  "phone": "000-0000-0000",
+  "online": true,
+  "deadline": {
+   "type": "date",
+   "start": "2026-12-01",
+   "end": "2026-12-11",
+   "raw": "2026-12-01 ~ 2026-12-11"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 34,
+   "gender": null,
+   "incomeBands": [
+    "b50",
+    "b75",
+    "b100"
+   ],
+   "household": [],
+   "status": [
+    "worker"
+   ]
+  },
+  "textRestrictions": [],
+  "modified": "2026-12-01"
+ },
+ {
+  "id": "welfare_local:TEST034",
+  "source": "welfare_local",
+  "name": "[시험용] 수원시 청년 월세 추가 지원",
+  "agency": "가상수원시청",
+  "summary": "수원시에 사는 무주택 청년의 월세를 더 지원해요. 시험용 예시 문장이에요.",
+  "targetText": "(시험용 원문) 수원시 거주 무주택 청년.",
+  "criteriaText": "(시험용 원문) 만 19~39세, 수원시 거주 1년 이상, 기준 중위소득 150% 이하.",
+  "contentText": "(시험용 원문) 월 최대 10만 원.",
+  "howText": "(시험용 원문) 방문 신청.",
+  "docsText": "",
+  "applyUrl": null,
+  "detailUrl": "https://example.invalid/detail/34",
+  "phone": "000-0000-0000",
+  "online": false,
+  "deadline": {
+   "type": "date",
+   "start": "2026-12-12",
+   "end": "2026-12-31",
+   "raw": "2026-12-12 ~ 2026-12-31"
+  },
+  "region": {
+   "sido": "경기도",
+   "sigungu": "수원시"
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 39,
+   "gender": null,
+   "incomeBands": [
+    "b50",
+    "b75",
+    "b100"
+   ],
+   "household": [
+    "no_house"
+   ],
+   "status": []
+  },
+  "textRestrictions": [],
+  "modified": "2026-12-02"
+ },
+ {
+  "id": "gov24:TEST035",
+  "source": "gov24",
+  "name": "[시험용] 어르신 난방비 지원",
+  "agency": "가상복지부",
+  "summary": "겨울철 어르신 가구의 난방비 일부를 지원해요. 시험용 예시 문장이에요.",
+  "targetText": "(시험용 원문) 만 65세 이상 어르신 가구.",
+  "criteriaText": "(시험용 원문) 만 65세 이상, 기준 중위소득 50% 이하 또는 차상위 가구. 재산 기준을 확인해요.",
+  "contentText": "(시험용 원문) 가구당 한 번 지원.",
+  "howText": "(시험용 원문) 주민센터 방문 신청.",
+  "docsText": "신분증, 주민등록등본, 통장 사본",
+  "applyUrl": null,
+  "detailUrl": "https://example.invalid/detail/35",
+  "phone": "000-0000-0000",
+  "online": false,
+  "deadline": {
+   "type": "date",
+   "start": "2026-12-01",
+   "end": "2026-12-15",
+   "raw": "2026-12-01 ~ 2026-12-15"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 65,
+   "ageMax": null,
+   "gender": null,
+   "incomeBands": [
+    "b50"
+   ],
+   "household": [],
+   "status": [
+    "senior"
+   ]
+  },
+  "textRestrictions": [
+   "재산"
+  ],
+  "modified": "2026-12-01"
+ }
+]

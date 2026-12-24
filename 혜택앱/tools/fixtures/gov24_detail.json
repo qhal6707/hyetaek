@@ -1,0 +1,5 @@
+{"_TEST_ONLY": true, "page": 1, "perPage": 500, "totalCount": 1, "currentCount": 1,
+ "data": [
+  {"서비스ID": "SVC001", "서비스명": "시험용 청년 월세 지원", "온라인신청사이트URL": "https://www.example.go.kr/apply/SVC001",
+   "선정기준": "기준 중위소득 60% 이하, 재산 1억 7백만원 이하 (상세)", "수정일시": "20261125"}
+ ]}

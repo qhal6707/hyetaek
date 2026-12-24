@@ -1,0 +1,427 @@
+[
+ {
+  "id": "applyhome:TEST0001:TEST000101",
+  "name": "[시험용] 수원 가상마을 1단지",
+  "sido": "경기도",
+  "address": "경기도 수원시 가상구 가상동 1",
+  "households": 812,
+  "noticeDate": "2026-12-04",
+  "winnerDate": "2026-12-23",
+  "homepage": "https://example.invalid/house/1",
+  "noticeUrl": "https://example.invalid/notice/1",
+  "special": {
+   "start": "2026-12-14",
+   "end": "2026-12-14"
+  },
+  "rank1Area": {
+   "start": "2026-12-15",
+   "end": "2026-12-15"
+  },
+  "rank1Gg": {
+   "start": "2026-12-15",
+   "end": "2026-12-15"
+  },
+  "rank1Etc": {
+   "start": "2026-12-15",
+   "end": "2026-12-15"
+  },
+  "rank2Area": {
+   "start": "2026-12-16",
+   "end": "2026-12-16"
+  },
+  "rank2Gg": {
+   "start": "2026-12-16",
+   "end": "2026-12-16"
+  },
+  "rank2Etc": {
+   "start": "2026-12-16",
+   "end": "2026-12-16"
+  },
+  "flags": {
+   "speculative": false,
+   "adjust": false,
+   "priceCap": false,
+   "publicLand": false
+  },
+  "kind": "private",
+  "type": "apt",
+  "contract": {
+   "start": "2027-01-04",
+   "end": "2027-01-07"
+  },
+  "moveIn": "2029-03",
+  "phone": "02-0000-0000",
+  "developer": "[시험용] 가상개발",
+  "builder": "[시험용] 가상건설",
+  "types": [
+   {
+    "ty": "59A",
+    "general": 120,
+    "special": 98,
+    "price": 48000
+   },
+   {
+    "ty": "84A",
+    "general": 310,
+    "special": 180,
+    "price": 63500
+   },
+   {
+    "ty": "101",
+    "general": 104,
+    "special": null,
+    "price": null
+   }
+  ]
+ },
+ {
+  "id": "applyhome:TEST0002:TEST000201",
+  "name": "[시험용] 강남 가상숲 아파트",
+  "sido": "서울특별시",
+  "address": "서울특별시 강남구 가상로 22",
+  "households": 304,
+  "noticeDate": "2026-12-05",
+  "winnerDate": "2026-12-26",
+  "homepage": "https://example.invalid/house/2",
+  "special": {
+   "start": "2026-12-16",
+   "end": "2026-12-16"
+  },
+  "rank1Area": {
+   "start": "2026-12-17",
+   "end": "2026-12-17"
+  },
+  "rank1Gg": {
+   "start": null,
+   "end": null
+  },
+  "rank1Etc": {
+   "start": "2026-12-18",
+   "end": "2026-12-18"
+  },
+  "rank2Area": {
+   "start": "2026-12-19",
+   "end": "2026-12-19"
+  },
+  "rank2Gg": {
+   "start": null,
+   "end": null
+  },
+  "rank2Etc": {
+   "start": "2026-12-19",
+   "end": "2026-12-19"
+  },
+  "flags": {
+   "speculative": true,
+   "adjust": true,
+   "priceCap": true,
+   "publicLand": false
+  },
+  "kind": "private",
+  "type": "apt",
+  "contract": {
+   "start": "2027-01-11",
+   "end": "2027-01-13"
+  },
+  "moveIn": "2028-11",
+  "phone": "02-0000-0001",
+  "types": [
+   {
+    "ty": "84B",
+    "general": 92,
+    "special": 60,
+    "price": 198000
+   }
+  ]
+ },
+ {
+  "id": "applyhome:TEST0003:TEST000301",
+  "name": "[시험용] 부산 가상해변 센트럴",
+  "sido": "부산광역시",
+  "address": "부산광역시 해운대구 가상해변로 3",
+  "households": 1203,
+  "noticeDate": "2026-12-01",
+  "winnerDate": "2026-12-21",
+  "homepage": "https://example.invalid/house/3",
+  "special": {
+   "start": "2026-12-11",
+   "end": "2026-12-11"
+  },
+  "rank1Area": {
+   "start": "2026-12-12",
+   "end": "2026-12-12"
+  },
+  "rank1Gg": {
+   "start": null,
+   "end": null
+  },
+  "rank1Etc": {
+   "start": "2026-12-12",
+   "end": "2026-12-12"
+  },
+  "rank2Area": {
+   "start": "2026-12-15",
+   "end": "2026-12-15"
+  },
+  "rank2Gg": {
+   "start": null,
+   "end": null
+  },
+  "rank2Etc": {
+   "start": "2026-12-15",
+   "end": "2026-12-15"
+  },
+  "flags": {
+   "speculative": false,
+   "adjust": false,
+   "priceCap": false,
+   "publicLand": false
+  },
+  "kind": "private"
+ },
+ {
+  "id": "applyhome:TEST0004:TEST000401",
+  "name": "[시험용] 인천 가상신도시 공공분양",
+  "sido": "인천광역시",
+  "address": "인천광역시 서구 가상신도시 4블록",
+  "households": 560,
+  "noticeDate": "2026-12-03",
+  "winnerDate": "2027-01-08",
+  "homepage": "https://example.invalid/house/4",
+  "special": {
+   "start": "2026-12-21",
+   "end": "2026-12-23"
+  },
+  "rank1Area": {
+   "start": "2026-12-28",
+   "end": "2026-12-28"
+  },
+  "rank1Gg": {
+   "start": null,
+   "end": null
+  },
+  "rank1Etc": {
+   "start": "2026-12-29",
+   "end": "2026-12-29"
+  },
+  "rank2Area": {
+   "start": "2026-12-30",
+   "end": "2026-12-30"
+  },
+  "rank2Gg": {
+   "start": null,
+   "end": null
+  },
+  "rank2Etc": {
+   "start": "2026-12-30",
+   "end": "2026-12-30"
+  },
+  "flags": {
+   "speculative": false,
+   "adjust": false,
+   "priceCap": true,
+   "publicLand": true
+  },
+  "kind": "public"
+ },
+ {
+  "id": "applyhome:TEST0005:TEST000501",
+  "name": "[시험용] 화성 가상호수 마을",
+  "sido": "경기도",
+  "address": "경기도 화성시 가상호수로 5",
+  "households": null,
+  "noticeDate": "2026-12-08",
+  "winnerDate": "2027-01-05",
+  "homepage": "https://example.invalid/house/5",
+  "special": {
+   "start": "2026-12-22",
+   "end": null
+  },
+  "rank1Area": {
+   "start": "2026-12-23",
+   "end": null
+  },
+  "rank1Gg": {
+   "start": "2026-12-24",
+   "end": null
+  },
+  "rank1Etc": {
+   "start": "2026-12-26",
+   "end": null
+  },
+  "rank2Area": {
+   "start": "2026-12-29",
+   "end": null
+  },
+  "rank2Gg": {
+   "start": null,
+   "end": null
+  },
+  "rank2Etc": {
+   "start": null,
+   "end": null
+  },
+  "flags": {
+   "speculative": null,
+   "adjust": null,
+   "priceCap": null,
+   "publicLand": null
+  },
+  "kind": "unknown"
+ },
+ {
+  "id": "applyhome:TEST0006:TEST000601",
+  "name": "[시험용] 고양 지난 공고 예시",
+  "sido": "경기도",
+  "address": "경기도 고양시 가상로 6",
+  "households": 410,
+  "noticeDate": "2026-10-30",
+  "winnerDate": "2026-11-20",
+  "homepage": "https://example.invalid/house/6",
+  "special": {
+   "start": "2026-11-10",
+   "end": "2026-11-10"
+  },
+  "rank1Area": {
+   "start": "2026-11-11",
+   "end": "2026-11-11"
+  },
+  "rank1Gg": {
+   "start": "2026-11-11",
+   "end": "2026-11-11"
+  },
+  "rank1Etc": {
+   "start": "2026-11-11",
+   "end": "2026-11-11"
+  },
+  "rank2Area": {
+   "start": "2026-11-12",
+   "end": "2026-11-12"
+  },
+  "rank2Gg": {
+   "start": null,
+   "end": null
+  },
+  "rank2Etc": {
+   "start": null,
+   "end": null
+  },
+  "flags": {
+   "speculative": false,
+   "adjust": true,
+   "priceCap": false,
+   "publicLand": false
+  },
+  "kind": "private"
+ },
+ {
+  "id": "applyhome:TEST0007:TEST000701",
+  "name": "[시험용] 서울 가상강변 리버뷰",
+  "sido": "서울특별시",
+  "address": "서울특별시 마포구 가상강변로 7",
+  "households": 248,
+  "noticeDate": "2026-12-09",
+  "winnerDate": "2027-01-12",
+  "homepage": null,
+  "special": {
+   "start": "2026-12-28",
+   "end": "2026-12-28"
+  },
+  "rank1Area": {
+   "start": "2026-12-29",
+   "end": "2026-12-29"
+  },
+  "rank1Gg": {
+   "start": null,
+   "end": null
+  },
+  "rank1Etc": {
+   "start": "2026-12-30",
+   "end": "2026-12-30"
+  },
+  "rank2Area": {
+   "start": "2026-12-31",
+   "end": "2026-12-31"
+  },
+  "rank2Gg": {
+   "start": null,
+   "end": null
+  },
+  "rank2Etc": {
+   "start": "2026-12-31",
+   "end": "2026-12-31"
+  },
+  "flags": {
+   "speculative": false,
+   "adjust": true,
+   "priceCap": false,
+   "publicLand": false
+  },
+  "kind": "private"
+ },
+ {
+  "special": {
+   "start": null,
+   "end": null
+  },
+  "rank1Area": {
+   "start": null,
+   "end": null
+  },
+  "rank1Gg": {
+   "start": null,
+   "end": null
+  },
+  "rank1Etc": {
+   "start": null,
+   "end": null
+  },
+  "rank2Area": {
+   "start": null,
+   "end": null
+  },
+  "rank2Gg": {
+   "start": null,
+   "end": null
+  },
+  "rank2Etc": {
+   "start": null,
+   "end": null
+  },
+  "id": "applyhome:TEST0901:TEST090101",
+  "name": "[시험용] 수원 가상마을 2단지 잔여세대",
+  "sido": "경기도",
+  "address": "경기도 수원시 가상구 가상동 2",
+  "households": 7,
+  "noticeDate": "2026-12-08",
+  "winnerDate": "2026-12-18",
+  "homepage": null,
+  "noticeUrl": "https://example.invalid/notice/901",
+  "flags": {
+   "speculative": null,
+   "adjust": null,
+   "priceCap": null,
+   "publicLand": null
+  },
+  "kind": "unknown",
+  "type": "remainder",
+  "general": {
+   "start": "2026-12-15",
+   "end": "2026-12-15"
+  },
+  "contract": {
+   "start": "2026-12-22",
+   "end": "2026-12-22"
+  },
+  "moveIn": "2027-02",
+  "phone": "02-0000-0002",
+  "types": [
+   {
+    "ty": "84C",
+    "general": 7,
+    "special": null,
+    "price": 71200
+   }
+  ]
+ }
+]

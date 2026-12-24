@@ -1,0 +1,6 @@
+{"_TEST_ONLY": true, "response": {"header": {"resultCode": "00"}, "body": {"totalCount": 2, "items": {"item": [
+  {"servId": "LCL001", "servNm": "시험용 청년 교통비", "ctpvNm": "전라북도", "sggNm": "전주시", "bizChrDeptNm": "청년정책과", "servDgst": "시험용 요약",
+   "servDtlLink": "https://www.example.go.kr/lcl/LCL001", "aplyMtdNm": "온라인 신청", "enfcBgngYmd": "20260101", "enfcEndYmd": "20261231", "lastModYmd": "20261120"},
+  {"servId": "LCL002", "servNm": "시험용 어르신 돌봄", "ctpvNm": "서울특별시", "sggNm": "마포구", "bizChrDeptNm": "", "servDgst": "시험용 요약",
+   "servDtlLink": "https://www.example.go.kr/lcl/LCL002", "aplyMtdNm": "방문", "enfcBgngYmd": "20200101", "enfcEndYmd": "99991231", "lastModYmd": "20250105"}
+ ]}}}}

@@ -1,0 +1,65 @@
+[
+ {
+  "houseManageNo": "TEST0006",
+  "pblancNo": "TEST000601",
+  "name": "[시험용] 고양 지난 공고 예시",
+  "sido": "경기도",
+  "rows": [
+   {
+    "type": "59A",
+    "kind": "해당지역",
+    "min": 52,
+    "avg": 58.4,
+    "max": 69
+   },
+   {
+    "type": "84A",
+    "kind": "해당지역",
+    "min": 61,
+    "avg": 64.9,
+    "max": 74
+   },
+   {
+    "type": "84B",
+    "kind": "기타지역",
+    "min": null,
+    "avg": null,
+    "max": null
+   }
+  ],
+  "raw": null,
+  "_TEST_ONLY": true
+ },
+ {
+  "houseManageNo": "TEST0090",
+  "pblancNo": "TEST009001",
+  "name": "[시험용] 용인 지난 공고 예시",
+  "sido": "경기도",
+  "rows": [
+   {
+    "type": "74A",
+    "kind": "해당지역",
+    "min": 45,
+    "avg": 51.2,
+    "max": 63
+   }
+  ],
+  "raw": null
+ },
+ {
+  "houseManageNo": "TEST0091",
+  "pblancNo": "TEST009101",
+  "name": "[시험용] 서울 지난 공고 예시",
+  "sido": "서울특별시",
+  "rows": [
+   {
+    "type": "59A",
+    "kind": "해당지역",
+    "min": 64,
+    "avg": 68.7,
+    "max": 79
+   }
+  ],
+  "raw": null
+ }
+]

@@ -1,0 +1,7 @@
+{
+ "_설명": "배포 전에 채우는 칸. url=배포 주소(https://…, 끝에 / 없이), operator=운영자 이름(별명 가능), contact=문의 이메일이나 문의 폼 주소(https://…). 비워 두면 화면에 나오지 않아요.",
+ "url": "https://qhal6707.github.io/hyetaek",
+ "operator": "",
+ "contact": "",
+ "built": "2026-12-24"
+}

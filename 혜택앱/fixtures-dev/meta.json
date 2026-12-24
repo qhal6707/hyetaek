@@ -1,0 +1,50 @@
+{
+ "schema": 1,
+ "fetchedAt": "2026-12-09T03:10:00+09:00",
+ "sources": [
+  {
+   "id": "gov24",
+   "name": "행정안전부 대한민국 공공서비스(혜택) 정보",
+   "url": "https://www.data.go.kr/data/15113968/openapi.do",
+   "updatedAt": "2025-12-29"
+  },
+  {
+   "id": "welfare_central",
+   "name": "한국사회보장정보원 중앙부처복지서비스",
+   "url": "https://www.data.go.kr/data/15090532/openapi.do",
+   "updatedAt": "2025-11-30"
+  },
+  {
+   "id": "welfare_local",
+   "name": "한국사회보장정보원 지자체복지서비스",
+   "url": "https://www.data.go.kr/data/15108347/openapi.do",
+   "updatedAt": "2025-11-30"
+  },
+  {
+   "id": "scholar",
+   "name": "한국장학재단 장학금 정보",
+   "url": "https://www.data.go.kr/data/15028252/fileData.do",
+   "updatedAt": null,
+   "ok": false,
+   "error": "시험용: 이 출처는 이번에 받지 못한 경우를 보여 줘요"
+  },
+  {
+   "id": "applyhome",
+   "name": "한국부동산원 청약홈 분양정보",
+   "url": "https://www.data.go.kr/data/15098547/openapi.do",
+   "updatedAt": "2025-12-01"
+  },
+  {
+   "id": "winscore",
+   "name": "한국부동산원 청약홈 청약 당첨 가점 정보",
+   "url": "https://www.data.go.kr/data/15098905/openapi.do",
+   "updatedAt": "2025-12-01"
+  }
+ ],
+ "counts": {
+  "benefits": 35,
+  "announcements": 7,
+  "winscores": 3
+ },
+ "_TEST_ONLY": true
+}

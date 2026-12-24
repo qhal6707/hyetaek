@@ -1,0 +1,87 @@
+# 혜택챙김 자동 갱신과 올리기. 출시하기(tools/launch.py)가 이 파일을 저장소 맨 위 .github/workflows/app.yml 로 넣는다.
+# 매일 새벽: 지난 자료 → 새 자료 받기(이상하면 이전 것 유지) → 법령 대조 → 앱 빌드 → 점검 통과 시 올리기 → 알릴 일만 이슈로.
+# 인증키는 저장소 Secrets 의 DATA_GO_KR_KEY 에만 있다. 변수 HK_FETCH 가 pc 이면 자료는 이 PC가 data 브랜치에 올린 것을 쓴다.
+name: 혜택챙김 자동 갱신
+
+on:
+  schedule:
+    - cron: "17 20 * * *"   # 한국 시각 05:17. 정각은 밀리는 일이 많아 피한다
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write    # data 브랜치에 자료 기록
+  pages: write       # 앱 올리기
+  id-token: write
+  issues: write      # 알릴 일
+
+concurrency:
+  group: app
+  cancel-in-progress: false
+
+env:
+  APP: 혜택앱
+  PYTHONUTF8: "1"
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 지난 자료 가져오기
+        run: |
+          mkdir -p "$APP/data"
+          if git fetch -q --depth=1 origin data; then git archive FETCH_HEAD | tar -x -C "$APP/data"; else echo "첫 실행이라 지난 자료가 없어요"; fi
+
+      - name: 자료 받기와 법령 대조
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          HK_FETCH: ${{ vars.HK_FETCH }}
+        run: |
+          opt="--min-hours 8"
+          if [ "$HK_FETCH" = "pc" ]; then opt="--no-fetch"; fi
+          code=0; python3 "$APP/tools/auto_update.py" --out "$APP/data" $opt || code=$?
+          if [ "$code" = "2" ]; then echo "::warning::이번에는 자료를 못 받아 이전 자료로 올려요"; elif [ "$code" != "0" ]; then exit "$code"; fi
+
+      - name: 자료 기록(data 브랜치에 마지막 것만)
+        run: |
+          cp -r "$APP/data" "$RUNNER_TEMP/data" && cd "$RUNNER_TEMP/data"
+          git init -q -b data
+          git add ./*.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "자료 $(TZ=Asia/Seoul date +%F)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+
+      - name: 앱 만들고 점검
+        run: |
+          python3 "$APP/build.py"
+          python3 "$APP/tools/release_check.py"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ env.APP }}/dist
+
+      - name: 올리기
+        id: deploy
+        uses: actions/deploy-pages@v5
+
+      - name: 알릴 일 정리
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$APP/tools/alerts.py" "$APP/data"
+
+      - name: 자동 실행이 꺼지지 않게(45일 동안 변화가 없으면 날짜만 기록)
+        continue-on-error: true
+        run: |
+          if [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt $(( 45 * 86400 )) ]; then
+            date +%F > .keepalive && git add .keepalive
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "자동 실행 유지"
+            git push -q origin HEAD:main
+          fi

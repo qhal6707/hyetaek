@@ -1,0 +1,61 @@
+{
+  "_note": "필드 이름은 2026-12-17에 공식 명세(infuser.odcloud.kr stages/44436)로 확인했어요. 실제 응답 값은 인증키가 생긴 뒤 python tools/doctor.py 로 한 번 더 봐야 해요.",
+  "source": {
+    "id": "gov24",
+    "name": "행정안전부 대한민국 공공서비스(혜택) 정보",
+    "url": "https://www.data.go.kr/data/15113968/openapi.do"
+  },
+  "endpoints": {
+    "list": { "url": "https://api.odcloud.kr/api/gov24/v3/serviceList", "params": {}, "page_param": "page", "size_param": "perPage", "size": 500, "item_keys": ["data"], "format": "json" },
+    "detail": { "url": "https://api.odcloud.kr/api/gov24/v3/serviceDetail", "params": {}, "page_param": "page", "size_param": "perPage", "size": 500, "item_keys": ["data"], "format": "json",
+      "id_param": "cond[서비스ID::EQ]" },
+    "conditions": { "url": "https://api.odcloud.kr/api/gov24/v3/supportConditions", "params": {}, "page_param": "page", "size_param": "perPage", "size": 500, "item_keys": ["data"], "format": "json",
+      "id_param": "cond[서비스ID::EQ]" }
+  },
+  "_incremental_note": "id_param(서비스ID 하나만 거르는 조건)은 공식 명세에 있는 문법이에요. build_data.py --incremental 에서 바뀐 항목이 적을 때만 씁니다.",
+  "fields": {
+    "id": ["서비스ID", "SVC_ID", "svcId"],
+    "name": ["서비스명", "SVC_NM", "svcNm"],
+    "agency": ["소관기관명", "JRSD_DEPT_NM", "jurOrgNm"],
+    "agencyType": ["소관기관유형", "기관유형"],
+    "userType": ["사용자구분"],
+    "summary": ["서비스목적요약", "서비스목적", "지원내용"],
+    "target": ["지원대상"],
+    "criteria": ["선정기준"],
+    "content": ["지원내용"],
+    "how": ["신청방법"],
+    "deadline": ["신청기한"],
+    "detailUrl": ["상세조회URL", "상세URL"],
+    "applyUrl": ["온라인신청사이트URL", "온라인신청URL"],
+    "phone": ["전화문의", "문의처"],
+    "modified": ["수정일시", "최종수정일"],
+    "docs": ["구비서류", "구비서류목록", "제출서류", "필요서류", "제출서류목록"]
+  },
+  "_user_note": "사용자구분이 개인·가구가 아니라 법인·시설·단체만이면 뺀다(개인이 쓰는 앱). 값이 비어 있으면 빼지 않는다. 소상공인만이면 창업·자영업 대상으로 본다.",
+  "personal_words": ["개인", "가구"],
+  "business_words": ["소상공인"],
+  "org_words": ["법인", "시설", "단체", "기업", "기관"],
+  "_local_note": "2026-12-18 실제 응답의 소관기관유형: 시군구·광역시도·중앙행정기관·공공기관·지방출자_출연기관·지방공기업·교육청. 지역 기관은 기관명에서 시도를 뽑는다(못 뽑으면 지역 없음).",
+  "local_agency_types": ["시군구", "광역시도", "교육청", "지방공기업", "지방출자_출연기관", "지자체", "지방자치단체", "광역자치단체", "기초자치단체"],
+  "conditions": {
+    "_note": "supportConditions 응답의 코드형 칸(값 'Y'). 코드 뜻은 공식 명세로 확인(2026-12-17). none = 해당사항없음(그 묶음은 제한 없음), soft = 앱에 고를 칸이 없는 조건이라 그것만 있으면 원문 확인으로 안내.",
+    "none": { "status": ["JA0322"], "household": ["JA0410"] },
+    "soft": { "household": { "JA0402": "북한이탈주민", "JA0414": "확대가족" } },
+    "org": ["JA2101", "JA2102", "JA2103"],
+    "gender": { "JA0101": "M", "JA0102": "F" },
+    "ageMin": ["JA0110"],
+    "ageMax": ["JA0111"],
+    "income": { "JA0201": "b50", "JA0202": "b75", "JA0203": "b100", "JA0204": "b200", "JA0205": "b200p" },
+    "status": {
+      "JA0301": ["infertility"], "JA0302": ["pregnant"], "JA0303": ["birth"],
+      "JA0313": ["farmer"], "JA0314": ["farmer"], "JA0315": ["farmer"], "JA0316": ["farmer"],
+      "JA0317": ["student"], "JA0318": ["student"], "JA0319": ["student"], "JA0320": ["student"],
+      "JA0326": ["worker"], "JA0327": ["jobseeker"], "JA0328": ["disabled"], "JA0329": ["veteran"], "JA0330": ["illness"],
+      "JA1101": ["founder"], "JA1102": ["founder"], "JA1103": ["founder"]
+    },
+    "household": {
+      "JA0401": ["multicultural"], "JA0403": ["single_parent", "grandparent"], "JA0404": ["single"],
+      "JA0411": ["multi_child"], "JA0412": ["no_house"], "JA0413": ["newcomer"]
+    }
+  }
+}

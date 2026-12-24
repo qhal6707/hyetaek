@@ -1,0 +1,5 @@
+{"_TEST_ONLY": true, "page": 1, "perPage": 500, "totalCount": 2, "currentCount": 2,
+ "data": [
+  {"서비스ID": "SVC001", "JA0101": "Y", "JA0102": "Y", "JA0110": 19, "JA0111": 34, "JA0201": "Y", "JA0202": "Y", "JA0203": "Y", "JA0204": null, "JA0412": "Y"},
+  {"서비스ID": "SVC002", "JA0102": "Y", "JA0110": 0, "JA0111": 0, "JA0303": "Y", "JA0403": "Y"}
+ ]}
