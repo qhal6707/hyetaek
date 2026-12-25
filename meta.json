@@ -1,0 +1,71 @@
+{
+ "schema": 1,
+ "fetchedAt": "2026-12-26T06:30:02+09:00",
+ "sources": [
+  {
+   "id": "gov24",
+   "name": "행정안전부 대한민국 공공서비스(혜택) 정보",
+   "url": "https://www.data.go.kr/data/15113968/openapi.do",
+   "status": "ok",
+   "fetchedAt": "2026-12-26T06:30:02+09:00",
+   "usedPrevious": false,
+   "count": 10149,
+   "updatedAt": "2026-12-26"
+  },
+  {
+   "id": "welfare_local",
+   "name": "한국사회보장정보원 지자체 복지서비스 정보",
+   "url": "https://www.data.go.kr/data/15108347/openapi.do",
+   "status": "ok",
+   "fetchedAt": "2026-12-26T06:30:02+09:00",
+   "usedPrevious": false,
+   "count": 4838,
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "welfare_central",
+   "name": "한국사회보장정보원 중앙부처 복지서비스 정보",
+   "url": "https://www.data.go.kr/data/15090532/openapi.do",
+   "status": "ok",
+   "fetchedAt": "2026-12-26T06:30:02+09:00",
+   "usedPrevious": false,
+   "count": 461,
+   "updatedAt": "2026-06-22"
+  },
+  {
+   "id": "scholar",
+   "name": "한국장학재단 학자금 지원 정보",
+   "url": "https://www.data.go.kr/data/15028252/fileData.do",
+   "status": "skipped",
+   "error": "장학 CSV 경로(--csv)나 mapping/scholar.json 의 csv_url 이 없어 건너뛰었어요.",
+   "fetchedAt": null,
+   "usedPrevious": false,
+   "count": 0,
+   "updatedAt": null
+  },
+  {
+   "id": "applyhome",
+   "name": "한국부동산원 청약홈 분양정보",
+   "url": "https://www.data.go.kr/data/15098547/openapi.do",
+   "status": "ok",
+   "fetchedAt": "2026-12-26T06:30:02+09:00",
+   "usedPrevious": false,
+   "count": 408,
+   "updatedAt": "2026-12-24"
+  },
+  {
+   "id": "winscore",
+   "name": "한국부동산원 청약홈 청약접수 경쟁률 및 특별공급 신청현황 조회 서비스",
+   "url": "https://www.data.go.kr/data/15098905/openapi.do",
+   "status": "ok",
+   "fetchedAt": "2026-12-26T06:30:02+09:00",
+   "count": 24,
+   "usedPrevious": false
+  }
+ ],
+ "counts": {
+  "benefits": 15448,
+  "announcements": 408,
+  "winscores": 24
+ }
+}

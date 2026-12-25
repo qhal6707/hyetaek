@@ -1,0 +1,32 @@
+{
+ "at": "2026-12-26T06:30:02+09:00",
+ "code": 0,
+ "calls": 201,
+ "truncated": {},
+ "sources": {
+  "gov24": {
+   "status": "ok",
+   "error": null
+  },
+  "welfare_local": {
+   "status": "ok",
+   "error": null
+  },
+  "welfare_central": {
+   "status": "ok",
+   "error": null
+  },
+  "scholar": {
+   "status": "skipped",
+   "error": "장학 CSV 경로(--csv)나 mapping/scholar.json 의 csv_url 이 없어 건너뛰었어요."
+  },
+  "applyhome": {
+   "status": "ok",
+   "error": null
+  },
+  "winscore": {
+   "status": "ok",
+   "error": null
+  }
+ }
+}
