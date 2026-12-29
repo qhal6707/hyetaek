@@ -48,7 +48,7 @@
   HK.saveBtn = P.saveBtn;
   P.linkBtn = function (b, cls) {
     var link = b.applyUrl || b.detailUrl;
-    return link ? u.extLink(link, b.applyUrl ? "신청처 열기" : "공식 안내", "btn " + (cls || "ghost")) : null;
+    return link ? u.extLink(link, b.applyUrl ? "신청하기" : "공식 안내", "btn " + (cls || "ghost")) : null;
   };
 
   /* ---------- 공식 신청 사이트(주소는 2026-12-10에 접속 확인) ---------- */
@@ -211,6 +211,17 @@
   };
   P.shareNote = function () { return h("p", { class: "hint", text: "공유하는 글에는 나이·소득·사는 곳 같은 내 조건이 들어가지 않아요." }); };
 
+  /* ---------- 신청 방법: 앱 안에서 바로 신청으로 이어지게 맨 앞에 둔다 ---------- */
+  P.howTo = function (b) {
+    var how = (b.howText || "").trim(), num = /(?:0\d{1,2}[-)]\s?)?\d{3,4}-\d{4}/.exec(b.phone || "");
+    var box = h("section", { class: "howto", "aria-label": "신청 방법" }, h("h4", { text: "신청 방법" }),
+      h("p", { class: "small", style: "font-weight:700", text: b.applyUrl ? "온라인으로 신청할 수 있어요. 아래 '신청하기'를 누르세요." : "온라인 신청 주소가 없어요. 아래 방법으로 신청하세요." }),
+      how ? h("p", { class: "orig-t", text: how }) : h("p", { class: "small muted", text: "신청 방법이 자료에 없어요. 소관 기관에 문의하세요." }));
+    var acts = [num && !S.toss ? h("a", { class: "btn ghost", href: "tel:" + num[0].replace(/[^0-9]/g, "") }, "전화로 문의 " + num[0]) : null].filter(Boolean);
+    if (acts.length) box.appendChild(h("div", { class: "actions", style: "margin-top:8px" }, acts));
+    return box;
+  };
+
   /* ---------- 혜택 자세히 ---------- */
   function sec(title, text, hl) { if (!text) return null; return [h("h4", { text: title }), hl ? P.highlighted(text) : h("p", { class: "orig-t", text: text })]; }
   P.detail = function (m, o) {
@@ -230,6 +241,7 @@
       if (m.reasons && m.reasons.length) box.appendChild(h("ul", { class: "reasons", "aria-label": "맞는 조건" }, m.reasons.map(function (r) { return h("li", null, u.icon("check"), r.label); })));
       if (m.needs && m.needs.length) box.appendChild(h("div", { class: "needs" }, h("b", { text: "확인할 것" }), h("ul", null, m.needs.map(function (n) { return h("li", { text: n }); }))));
     }
+    box.appendChild(P.howTo(b));
     // 진행 상태
     var t = S.trackGet(b.id);
     box.appendChild(h("h4", { text: "어디까지 했나요?" }));
@@ -242,7 +254,7 @@
     var c1 = sec("선정기준", b.criteriaText, true); if (c1) box.appendChild(c1[1]); else box.appendChild(h("p", { class: "small muted", text: "선정기준 원문이 없어요. 소관 기관에 확인하세요." }));
     var c2 = sec("지원대상 원문", b.targetText, true); if (c2) c2.forEach(function (x) { box.appendChild(x); });
     var tc = P.termChips((b.criteriaText || "") + " " + (b.targetText || "") + " " + (b.howText || "")); if (tc) box.appendChild(tc);
-    [sec("지원내용 원문", b.contentText), sec("신청방법 원문", b.howText), d.raw ? sec("신청기간 원문", d.raw) : null].forEach(function (s) { if (s) s.forEach(function (x) { box.appendChild(x); }); });
+    [sec("지원내용 원문", b.contentText), d.raw ? sec("신청기간 원문", d.raw) : null].forEach(function (s) { if (s) s.forEach(function (x) { box.appendChild(x); }); });
     // 구비서류
     var dc = P.docs(b, o.onDocs);
     if (dc) { box.appendChild(h("h4", { text: "챙길 서류" })); box.appendChild(dc); }
@@ -260,7 +272,7 @@
     var m = typeof idOrM === "string" ? S.matchOf(idOrM) : idOrM; if (!m) { u.toast("자료에서 찾을 수 없어요. 마감됐거나 빠졌을 수 있어요."); return; }
     var sh;
     function body() { return P.detail(m, { refresh: function () { sh.setBody(body(), foot()); }, onDocs: null }); }
-    function foot() { return [P.linkBtn(m.benefit, "primary") || h("span", { class: "small muted", text: "온라인 신청 주소가 없어요. 소관기관에 문의하세요." }), P.saveBtn(m.benefit.id)]; }
+    function foot() { return [P.linkBtn(m.benefit, "primary") || h("span", { class: "small muted", text: "온라인 신청 주소가 없어요. 위의 신청 방법을 보세요." }), P.saveBtn(m.benefit.id)]; }
     var opener = document.activeElement, fk = opener && opener.getAttribute && opener.getAttribute("data-fk");
     sh = HK.sheet.open({ title: m.benefit.name, body: body(), foot: foot(), onClose: function () { HK.rerender(); HK.refocus(fk); } });
   };

@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 from typing import Callable
 
+import apply_link
 import audience
 import guard
 import hk_common as H
@@ -146,6 +147,7 @@ def build(out_dir: Path, collectors: dict[str, Callable[..., list[dict]]], now_i
         audience.add_manual(benefits)
         benefits = uniq(benefits)
     audience.fill_kind(benefits)   # 사업자용·농어업인용·체험/견학 표시와, 이름에만 적힌 대상 채우기
+    apply_link.fill(benefits)      # 신청방법 원문에 적힌 신청처 주소 채우기
     meta = {"schema": 1, "fetchedAt": now_iso, "sources": sources,
             "counts": {"benefits": len(benefits), "announcements": len(announcements)}}
     H.write_json_atomic(out_dir / "benefits.json", benefits)
