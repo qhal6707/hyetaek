@@ -1,0 +1,45 @@
+[
+ {
+  "_rule": {
+   "replacedBy": "청년\\s?문화(예술)?\\s?패스",
+   "newStart": "2027-01-01",
+   "until": "2027-02-28"
+  },
+  "id": "notice:youth-culture-pass-2027",
+  "source": "notice",
+  "name": "2027 청년문화패스",
+  "agency": "문화체육관광부",
+  "summary": "공연·전시·영화·도서·체육에 쓰는 문화비 지원. 2027년부터 19~34세로 넓어져요(신청 시작 전)",
+  "targetText": "19~34세 청년",
+  "criteriaText": "19~34세 청년. 출생연도 기준과 자세한 조건은 아직 공고되지 않았어요.",
+  "contentText": "○ 국비 지원금액: 1인당 연간 10~15만원(수도권 10만원, 비수도권 15만원)\n○ 쓰는 곳: 공연, 전시, 영화, 도서, 체육",
+  "howText": "아직 신청을 받지 않아요. 신청 방법과 날짜는 공고가 나오면 확인하세요. 2026년에는 청년문화예술패스 누리집에서 신청순으로 발급했어요.\n(2026년 12월 29일에 정책브리핑 등 공개된 예산 자료를 보고 앱에서 직접 정리한 안내예요.)",
+  "docsText": "",
+  "applyUrl": null,
+  "detailUrl": "https://www.korea.kr/news/policyNewsView.do?newsId=148971276",
+  "phone": null,
+  "online": true,
+  "deadline": {
+   "type": "unknown",
+   "start": null,
+   "end": null,
+   "raw": "신청 시작 전(공고 전)"
+  },
+  "region": {
+   "sido": null,
+   "sigungu": null
+  },
+  "tags": {
+   "ageMin": 19,
+   "ageMax": 34,
+   "gender": null,
+   "incomeBands": [],
+   "household": [],
+   "status": []
+  },
+  "textRestrictions": [
+   "원문"
+  ],
+  "modified": "2026-12-29"
+ }
+]

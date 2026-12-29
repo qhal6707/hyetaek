@@ -1,4 +1,4 @@
-"""혜택앱 UI 시험 v2 (Playwright, python). 사용: python ui/qa/run_qa.py [--prod DIST_PROD_DIR] [--quick]
+"""혜택앱 UI 시험 v2 (Playwright, python). 사용: python ui/qa/run_qa.py [--prod DIST_PROD_DIR] [--quick] [--dist DIR] [--out DIR] [--part 320-1|320-flow|misc]
 - 먼저 `python build.py --with-demo` 로 dist/ 를 만든다. 이 스크립트가 localhost 서버를 직접 띄우고 끝나면 끈다(PID 기록).
 - 매트릭스: 폭 320/390/430 × 글자 크기 1/2/3 × {보통, 고대비, 간편, 고대비+간편} 에서 모든 화면·시트마다
   가로 넘침, 콘솔 오류, 터치 영역(48px), 글자 대비(보통 4.5:1 / 고대비 7:1, 큰 글씨는 3:1 / 4.5:1)를 자동 점검.
@@ -10,11 +10,15 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).parent
 APP = HERE.parent.parent
-DIST = APP / "dist"
-SHOTS = HERE / "shots"
 args = sys.argv[1:]
+DIST = Path(args[args.index("--dist") + 1]) if "--dist" in args else APP / "dist"
+OUT = Path(args[args.index("--out") + 1]) if "--out" in args else HERE   # 그림·결과를 둘 곳
+SHOTS = OUT / "shots"
+PART = args[args.index("--part") + 1] if "--part" in args else None      # 나눠 돌리기: 320-1(폭-글자크기) · 320-flow · misc
 PROD = Path(args[args.index("--prod") + 1]) if "--prod" in args else None
 QUICK = "--quick" in args
+if PART:
+    QUICK = False
 WIDTHS = [390] if QUICK else [320, 390, 430]
 SCALES = [1, 3] if QUICK else [1, 2, 3]
 MODES = {"normal": ("normal", False), "hc": ("high", False), "simple": ("normal", True), "hc-simple": ("high", True)}
@@ -259,14 +263,14 @@ def flows(browser, base, w):
     page.get_by_role("button", name="1분이면 돼요. 시작하기").click(); page.wait_for_selector("#ob-birth")
     page.fill("#ob-birth", "1992-05-20"); page.get_by_role("radio", name="여성").click()
     page.get_by_role("button", name="다음").click(); page.select_option("#ob-sido", "경기도"); page.select_option("#ob-sgg", "수원시")
+    page.get_by_role("button", name="다음").click(); page.wait_for_selector('[aria-label="희망 지역"]')   # 사는 곳은 이미 골라져 있다
+    page.get_by_role("button", name="서울특별시", exact=True).click()
+    page.screenshot(path=str(SHOTS / str(w) / "71-step5.png"))
     page.get_by_role("button", name="다음").click(); page.wait_for_selector(".chips.big")
     for n in ("청년", "직장인·근로자", "무주택"):
         page.get_by_role("button", name=n, exact=True).click()
     page.get_by_role("button", name="다음").click(); page.get_by_role("radio", name="76~100%").click()
-    page.get_by_role("button", name="다음").click(); page.get_by_role("radio", name="관심 있어요").click()
-    page.get_by_role("button", name="서울특별시", exact=True).click()
-    page.screenshot(path=str(SHOTS / str(w) / "71-step5.png"))
-    page.get_by_role("button", name="다 됐어요. 오늘 할 일 보기").click(); page.wait_for_selector(".hero"); settle(page, 500)
+    page.get_by_role("button", name="다 됐어요. 청약·혜택 보기").click(); page.wait_for_selector(".hero"); settle(page, 500)
     page.screenshot(path=str(SHOTS / str(w) / "72-today-after-onboarding.png"))
     # 상황 날짜 → 내 목록·달력·캘린더 파일 반영, 지우기
     go(page, "guide/move"); page.fill("#gd-base", page.evaluate("HK.u.addDays(HK.S.today, 2)")); settle(page, 900)
@@ -326,7 +330,7 @@ def states(browser, base, w):
     page.goto(base + "?demo=1#/list"); page.wait_for_selector(".empty"); settle(page)
     check(page, w, "1/normal", "84-list-empty", False); page.screenshot(path=str(d / "84-list-empty.png"))
     go(page, "today"); page.wait_for_selector(".hero"); check(page, w, "1/normal", "85-today-noprofile", False); page.screenshot(path=str(d / "85-today-noprofile.png"))
-    go(page, "apply"); page.wait_for_selector(".empty"); check(page, w, "1/normal", "86-apply-noregion", False); page.screenshot(path=str(d / "86-apply-noregion.png"))
+    go(page, "apply"); page.wait_for_selector(".acard"); check(page, w, "1/normal", "86-apply-noregion", False); page.screenshot(path=str(d / "86-apply-noregion.png"))
     ctx.close()
 
 
@@ -378,6 +382,7 @@ def prod(browser):
 def main():
     if SHOTS.exists():
         shutil.rmtree(SHOTS)
+    OUT.mkdir(parents=True, exist_ok=True)
     proc, base, port = serve(DIST)
     t0 = time.time()
     try:
@@ -386,12 +391,17 @@ def main():
             try:
                 for w in WIDTHS:
                     for ts in SCALES:
+                        if PART and PART != f"{w}-{ts}":
+                            continue
                         for mode in MODES:
                             matrix(browser, base, w, ts, mode)
+                    if PART and PART != f"{w}-flow":
+                        continue
                     flows(browser, base, w)
                     states(browser, base, w)
-                keyboard(browser, base)
-                offline(browser, base)
+                if not PART or PART == "misc":
+                    keyboard(browser, base)
+                    offline(browser, base)
                 if PROD:
                     prod(browser)
             finally:
@@ -399,7 +409,7 @@ def main():
     finally:
         proc.terminate(); proc.wait(5)
         report["seconds"] = round(time.time() - t0)
-        (HERE / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+        (OUT / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: (len(v) if isinstance(v, list) else v) for k, v in report.items()}, ensure_ascii=False))
 
 

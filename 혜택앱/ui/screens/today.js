@@ -18,11 +18,12 @@
   /* 저장하지 않아도 보여 주는 공통 일정(자동차세·장려금 등). 이미 챙기는 것은 뺀다 */
   function commons() { return S.sched({ days: 45 }).filter(function (v) { return !S.isSaved(v.id); }).slice(0, 3); }
   function hasOwn(dg) { return !!((dg.thisWeek || []).length || (dg.soon || []).length); }
-  function hero(dg) {
+  function hero(dg, sub) {   // sub: 위에 청약 블록이 있어 화면 제목은 그쪽이 가진다(웹판)
+    var hid = sub ? "wk-h" : "view-title";
     var wk = dg.thisWeek || [], next = (dg.soon || [])[0];
     var common = wk.length || next ? [] : commons();
-    var box = h("section", { class: "hero", "aria-labelledby": "view-title" },
-      h("h2", { id: "view-title", tabindex: "-1", text: common.length ? "곧 챙길 날짜는 언제일까요?" : "이번 주 챙길 것은?" }));
+    var box = h("section", { class: "hero", "aria-labelledby": hid },
+      h("h2", { id: hid, tabindex: "-1", text: common.length ? "곧 챙길 날짜는 언제일까요?" : "이번 주 챙길 것은?" }));
     if (wk.length) {
       box.appendChild(h("p", { text: wk.length > 3 ? "가까운 것부터 3건이에요. 모두 " + wk.length + "건이 있어요." : "7일 안에 날짜가 있는 항목이에요." }));
       box.appendChild(h("ul", { class: "week", "aria-label": "이번 주 일정" }, wk.slice(0, 3).map(weekItem)));
@@ -81,6 +82,7 @@
       h("div", { class: "top" }, P.level(m), P.dday(m)),
       h("h3", { id: "tt-" + b.id.replace(/[^A-Za-z0-9]/g, "-"), style: "font-size:1.1875rem", text: b.name }),
       h("p", { class: "small muted", style: "margin-top:2px", text: b.agency || "" }),
+      P.amount(b),
       h("div", { class: "actions" },
         h("button", { type: "button", class: "btn soft", "data-fk": "top-" + b.id, onclick: function () { P.openBenefit(m); } }, "자세히 보기"),
         P.linkBtn(b)));
@@ -152,14 +154,17 @@
       return;
     }
     if (dg.banner) view.appendChild(h("div", { class: "urgent" + (dg.banner.tone === "urgent" ? "" : " info"), role: "status" }, u.icon(dg.banner.tone === "urgent" ? "alert" : "info"), h("span", { text: dg.banner.text })));
-    view.appendChild(hero(dg));
+    var web = ok && !!HK.applyHero;   // 웹판은 청약이 먼저(토스판에는 청약이 없다)
+    if (web) HK.applyHero(view);
+    if (!web || hasOwn(dg)) view.appendChild(hero(dg, web));
     if (ok) { var nw = fresh(); if (nw) view.appendChild(nw); }
     var stale = V().staleNotice(); if (stale) view.appendChild(stale);
     var lt = later(dg); if (lt) view.appendChild(lt);
+    if (ok) topBlock(view, dg);
     view.appendChild(P.situationCard(S.ui.simple ? 4 : 6));
-    if (ok) topBlock(view, dg); else view.appendChild(V().dataCard());
+    if (!ok) view.appendChild(V().dataCard());
     view.appendChild(P.moneyBlock());
-    if (hasOwn(dg)) { var cc = P.calCard(commons()); if (cc) view.appendChild(cc); }
+    if (web || hasOwn(dg)) { var cc = P.calCard(commons()); if (cc) view.appendChild(cc); }
     var pg = progress(dg); if (pg) view.appendChild(pg);
     if (ok) { var ac = accuracy(dg); if (ac) view.appendChild(ac); view.appendChild(whatIf()); }
   }

@@ -10,8 +10,16 @@
     return m.level === "maybe" ? h("span", { class: "level maybe" }, u.icon("checkCircle"), "해당될 수 있어요")
       : h("span", { class: "level check" }, u.icon("help"), "확인이 필요해요");
   };
+  /* 날짜로 셀 수 없는 신청 기간(원문에 적힌 말). 셀 수 있으면 null */
+  P.period = function (b) { return S.safe(function () { return Core.worth.period(b, S.today); }); };
+  /* 지원내용 원문에 적힌 금액 */
+  P.amount = function (b) {
+    var a = S.safe(function () { return Core.worth.amount(b); }); if (!a) return null;
+    return h("p", { class: "amount" }, h("span", { text: "지원내용에 적힌 금액" }), h("b", { text: a.text + (a.more ? " 등" : "") }));
+  };
   P.dday = function (m) {
-    var d = m.benefit.deadline || {};
+    var d = m.benefit.deadline || {}, pe = P.period(m.benefit);
+    if (pe) return h("span", { class: "dday none", text: pe.text });
     if (d.type === "date" && d.start && d.start > S.today) {
       var s = u.diffDays(S.today, d.start);
       return h("span", { class: "dday" + (s <= 7 ? " soon" : ""), text: "신청 시작 D-" + s, title: "시작 " + u.fmtDate(d.start, true) });
@@ -217,6 +225,7 @@
       meta.push(b.online ? "온라인 신청" : "방문·기타 신청");
       box.appendChild(h("p", { class: "small muted", text: meta.join(" · ") }));
       if (d.type === "date" && (d.start || d.end)) box.appendChild(h("p", { class: "small", style: "margin-top:4px;font-weight:700", text: "신청 기간 " + (d.start ? u.fmtDate(d.start, true) : "") + " ~ " + (d.end ? u.fmtDate(d.end, true) : "") }));
+      var am = P.amount(b); if (am) box.appendChild(am);
       if (b.summary) box.appendChild(h("p", { style: "margin-top:10px", text: b.summary }));
       if (m.reasons && m.reasons.length) box.appendChild(h("ul", { class: "reasons", "aria-label": "맞는 조건" }, m.reasons.map(function (r) { return h("li", null, u.icon("check"), r.label); })));
       if (m.needs && m.needs.length) box.appendChild(h("div", { class: "needs" }, h("b", { text: "확인할 것" }), h("ul", null, m.needs.map(function (n) { return h("li", { text: n }); }))));

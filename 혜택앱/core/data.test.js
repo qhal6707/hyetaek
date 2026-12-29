@@ -72,4 +72,9 @@ test("validateWinscores: 정리·건너뛰기·중복", function () {
   eq(w.rows, [{ type: "084.9800A", kind: "해당지역", min: 60, avg: 65.5, max: 72 }, { type: "074", kind: "", min: null, avg: null, max: 70 }]);
   eq(Dt.validateWinscores({}).error, "목록 형식이 아니에요");
 });
+test("먼저 보일 순서(big)를 버리지 않는다", function () {
+  var base = { id: "gov24:1", source: "gov24", name: "K-패스", deadline: { type: "always" } };
+  function one(x) { var r = Dt.validateBenefits([Object.assign({}, base, x)]).items[0]; return [r.big, r.bigLow]; }
+  eq(one({ big: 3, bigLow: true }), [3, true]); eq(one({}), [0, false]); eq(one({ big: "9" }), [0, false]);
+});
 T.run("data.test.js");

@@ -130,8 +130,8 @@ def build():
             shutil.copy2(p, OUT / "fixtures-dev" / p.name)
             demo_files.append("fixtures-dev/" + p.name)
 
-    manifest = {"name": "혜택챙김", "short_name": "혜택챙김", "description": "내 조건으로 추려 보는 혜택·청약 일정(참고용)", "lang": "ko", "id": "./", "categories": ["utilities", "lifestyle"],
-                "shortcuts": [{"name": "상황별 할 일", "url": "./#/benefits/guide"}, {"name": "숨은 돈 찾기", "url": "./#/benefits/money"}, {"name": "내 목록", "url": "./#/list"}],
+    manifest = {"name": "혜택챙김", "short_name": "혜택챙김", "description": "희망 지역 청약 일정·내 가점과 정부 혜택(참고용)", "lang": "ko", "id": "./", "categories": ["utilities", "lifestyle"],
+                "shortcuts": [{"name": "청약 공고", "url": "./#/apply"}, {"name": "상황별 할 일", "url": "./#/benefits/guide"}, {"name": "숨은 돈 찾기", "url": "./#/benefits/money"}, {"name": "내 목록", "url": "./#/list"}],
                 "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
                 "background_color": "#F3F4F6", "theme_color": "#F3F4F6",
                 "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
@@ -226,7 +226,7 @@ def toss_html(html, site):
     origin = re.match(r"^https://[^/]+", site["url"]).group(0) if site.get("url") else ""
     html = html.replace("connect-src 'self'", "connect-src 'self'" + (" " + origin if origin else ""))
     html = re.sub(r'<link rel="(manifest|apple-touch-icon)"[^>]*>\n|<meta name="apple-mobile-web-app-[^>]*>\n|<meta property="og:[^>]*>\n', "", html)
-    html = html.replace("정부·지자체 혜택과 청약 일정을", "정부·지자체 혜택과 할 일 날짜를")
+    html = html.replace("청약 접수 일정·내 가점과 정부·지자체 혜택을", "정부·지자체 혜택과 할 일 날짜를")
     boot = "window.HK_PLATFORM=\"toss\";window.HK_DATA_BASE=" + json.dumps(base) + ";"
     bridge = BRIDGE.read_text(encoding="utf-8").replace("</script", "<\\/script")
     return html.replace("<script>window.HK_SITE=", "<script>" + boot + "</script>\n<script>\n" + bridge + "\n</script>\n<script>window.HK_SITE=", 1)

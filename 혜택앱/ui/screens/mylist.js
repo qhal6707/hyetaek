@@ -47,7 +47,7 @@
     if (f.kind === "ann") { var ev = S.annUpcoming(it)[0]; return "청약 · " + it.sido + (ev ? " · " + ev.label + " " + u.fmtDate(ev.date) + " " + u.ddayText(u.diffDays(S.today, ev.date)) : ""); }
     var d = it.deadline || {};
     if (f.kind === "guide") { var g = d.end ? u.diffDays(S.today, d.end) : null; return it.agency + (d.end ? " · " + u.fmtDate(d.end) + " " + (d.endLabel || "기한") + (g >= 0 ? " · " + u.ddayText(g) : " · 지남") : ""); }
-    var t = d.type === "always" ? "상시 신청" : d.type === "unknown" ? "마감 알 수 없음" : !d.end ? "마감 없음" : (function () { var n = u.diffDays(S.today, d.end); return "마감 " + u.fmtDate(d.end) + (n >= 0 ? " · " + u.ddayText(n) : " · 지남"); })();
+    var pe = P.period(it), t = pe ? pe.text : d.type === "always" ? "상시 신청" : d.type === "unknown" ? "마감 알 수 없음" : !d.end ? "마감 없음" : (function () { var n = u.diffDays(S.today, d.end); return "마감 " + u.fmtDate(d.end) + (n >= 0 ? " · " + u.ddayText(n) : " · 지남"); })();
     return (it.agency || "혜택") + " · " + t;
   }
   function row(id) {

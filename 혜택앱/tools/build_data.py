@@ -142,6 +142,9 @@ def build(out_dir: Path, collectors: dict[str, Callable[..., list[dict]]], now_i
 
     benefits, announcements = uniq(benefits), uniq(announcements)
     fill_sigungu_from_name(benefits)
+    if hasattr(audience, "add_manual"):
+        audience.add_manual(benefits)
+        benefits = uniq(benefits)
     audience.fill_kind(benefits)   # 사업자용·농어업인용·체험/견학 표시와, 이름에만 적힌 대상 채우기
     meta = {"schema": 1, "fetchedAt": now_iso, "sources": sources,
             "counts": {"benefits": len(benefits), "announcements": len(announcements)}}

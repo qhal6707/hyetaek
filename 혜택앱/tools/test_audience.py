@@ -1,7 +1,11 @@
 """누구용인지 나누기(audience.py) 시험. 예시는 2026-12-29 실제 자료의 이름."""
 import unittest
+from pathlib import Path
 
 import audience as A
+
+
+CARDS = Path(__file__).resolve().parent / "manual_benefits.json"
 
 
 def b(name, target="", status=None, household=None, **tags):
@@ -51,6 +55,51 @@ class Needs(unittest.TestCase):
         self.assertEqual(self.tags("어르신 품위유지비 지원")["ageMin"], 60)
         self.assertIn("child", self.tags("영유아보육료 지원")["household"])
         self.assertIn("child", self.tags("육아휴직급여", status=["worker"])["household"])
+
+    def test_wrong_people(self):
+        """29세 남성에게 난자 동결, 71세에게 청년 월세가 나오던 것(2026-12-29)."""
+        self.assertEqual(self.tags("서울 난자동결 시술비용 지원")["gender"], "F")
+        self.assertEqual(self.tags("영구 불임예상 난자·정자 냉동 지원")["status"], ["illness", "infertility"])
+        self.assertEqual(self.tags("서울시 1인 자영업자 등 임산부 출산급여 지원")["status"], ["birth", "pregnant"])
+        self.assertEqual(self.tags("장애인가정 출산지원금 지급")["status"], ["disabled"])
+        self.assertEqual(self.tags("청년 월세 지원 사업")["ageMax"], 49)
+        self.assertIsNone(self.tags("청년·신혼부부 주거비 지원")["ageMax"])
+        x = b("청년 월세 지원 사업")
+        A.fill_kind([x]); A.fill_kind([x])                                             # 다시 매겨도 같다
+        self.assertEqual((x["tags"]["ageMin"], x["tags"]["ageMax"]), (18, 49))
+
+    def test_big(self):
+        def big(n):
+            x = b(n); A.fill_big(x); return x.get("big"), x.get("bigLow")
+        self.assertEqual(big("K-패스"), (3, None))
+        self.assertEqual(big("생계급여"), (4, True))
+        self.assertEqual(big("새빛주택 지원사업"), (None, None))
+
+    def test_place(self):
+        x = b("응시료 지원"); x.update(agency="경기도 경기도 안양시 청년정책관", region={"sido": "경기도", "sigungu": None})
+        self.assertTrue(A.fill_place(x)); self.assertEqual(x["region"]["sigungu"], "안양시")
+        y = b("응시료 지원"); y.update(agency="경기도 경기도 보건건강국", region={"sido": "경기도", "sigungu": None})
+        self.assertFalse(A.fill_place(y))
+
+    def test_alias(self):
+        k, d = b("K-패스"), b("대중교통비 환급 지원(모두의카드)")
+        A.fill_kind([k, d]); self.assertEqual((k.get("kind"), d.get("kind")), (None, "minor"))
+        d2 = b("대중교통비 환급 지원(모두의카드)"); A.fill_kind([d2]); self.assertIsNone(d2.get("kind"))
+
+    def test_cash_first(self):
+        for n in ("청년월세 지원", "구직활동 지원금", "부모급여 지원", "K-패스", "서울청년문화패스", "시험 응시료 지원"):
+            x = b(n); A.fill_kind([x]); self.assertTrue(x.get("cash"), n)
+        for n in ("청년 전월세보증금 대출이자 지원", "통신요금 감면", "국민내일배움카드", "마음건강 상담", "군민안전보험", "상하수도 요금 할인"):
+            x = b(n); A.fill_kind([x]); self.assertNotIn("cash", x, n)
+
+    def test_manual_card_leaves_by_itself(self):
+        def real(start):
+            x = b("청년 문화예술패스"); x.update(source="gov24", region={"sido": None, "sigungu": None}, deadline={"start": start, "end": None}); return x
+        old, new = [real("2026-02-25")], [real("2027-02-20")]
+        self.assertEqual(A.add_manual(old, "2026-12-29", CARDS), 1)
+        self.assertEqual(A.add_manual(old, "2026-12-30", CARDS), 1); self.assertEqual(len(old), 2)     # 날마다 돌아도 하나만
+        self.assertEqual(A.add_manual(new, "2027-02-21", CARDS), 0)                                     # 공공데이터에 새 접수가 올라오면 빠진다
+        self.assertEqual(A.add_manual(old, "2027-03-01", CARDS), 0); self.assertEqual(len(old), 1)     # 기한이 지나면 빠진다
 
     def test_not_narrowed(self):
         self.assertEqual(self.tags("독거노인·장애인 응급안전안심서비스")["status"], [])   # 대상이 여럿

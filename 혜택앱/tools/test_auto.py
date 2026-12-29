@@ -24,6 +24,11 @@ import law_watch as W
 INFO = {"checked": "2026-12-17", "sources": ["주민등록법 제16조·제40조", "복지로", "정부24 행복출산 · 아동수당법 제10조"], "fixed": [], "incomeYears": [2026, 2027]}
 
 
+import audience  # noqa: E402
+from pathlib import Path as _P  # noqa: E402
+audience._MANUAL = _P("없음.json")      # 손으로 넣는 안내 카드는 test_audience 에서 따로 본다
+
+
 def ben(n, start=0, **kw):
     return [{"id": f"gov24:{i}", "source": "gov24", "name": f"혜택 {i}", "agency": "기관", "summary": "설명", "applyUrl": "https://a.go.kr", **kw} for i in range(start, start + n)]
 

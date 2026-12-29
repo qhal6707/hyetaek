@@ -16,7 +16,7 @@
     status: { youth: "청년", worker: "직장인·근로자", jobseeker: "구직 중", student: "학생", founder: "창업·자영업", pregnant: "임신 중", birth: "출산·입양", infertility: "난임", disabled: "장애", veteran: "보훈 대상", farmer: "농어업인", illness: "질병·치료 중", senior: "만 65세 이상" },
     income: { b50: "중위소득 50% 이하", b75: "중위소득 51~75%", b100: "중위소득 76~100%", b200: "중위소득 101~200%", b200p: "중위소득 200% 초과", unknown: "모르겠어요" },
     gender: { F: "여성", M: "남성" },
-    source: { gov24: "공공서비스(혜택) 정보", welfare_central: "중앙부처 복지서비스", welfare_local: "지자체 복지서비스", scholar: "장학금 정보", youth: "청년정책 정보" }
+    source: { gov24: "공공서비스(혜택) 정보", welfare_central: "중앙부처 복지서비스", welfare_local: "지자체 복지서비스", scholar: "장학금 정보", youth: "청년정책 정보", notice: "앱에서 정리한 정부 발표" }
   };
   var TRACK_ORDER = ["preparing", "applied", "waiting", "interested", "done", "skip"];
   var TRACK_FALLBACK = { interested: "관심 있어요", preparing: "준비하는 중", applied: "신청했어요", waiting: "결과 기다려요", done: "끝났어요", skip: "관심 없어요" };

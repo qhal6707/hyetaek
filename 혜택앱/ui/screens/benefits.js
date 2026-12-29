@@ -5,7 +5,7 @@
   var F0 = { maybe: false, soon: false, online: false, saved: false, special: false, cat: "" };
   var F = JSON.parse(JSON.stringify(F0)), Q = "", SORT = "rec", moreOpen = false;
   var TAB = null;   // 마지막으로 본 보기(맞춤 혜택·상황별 할 일·숨은 돈 찾기)
-  var open = {}, shown = 20, PAGE = 20;
+  var open = {}, shown = 20, PAGE = 20, FIRST = 10, whole = false;   // whole: 먼저 볼 10개 다음까지 펼쳤는지
 
   function sid(id) { return id.replace(/[^A-Za-z0-9]/g, "-"); }
   function card(m) {
@@ -28,6 +28,7 @@
       return el;
     }
     el.appendChild(h("p", { class: "meta" }, meta));
+    var am = P.amount(b); if (am) el.appendChild(am);
     if (b.summary) el.appendChild(h("p", { class: "summary", text: b.summary }));
     if (m.reasons && m.reasons.length) el.appendChild(h("ul", { class: "reasons", "aria-label": "맞는 조건" }, m.reasons.map(function (r) { return h("li", null, u.icon("check"), r.label); })));
     if (m.needs && m.needs.length) el.appendChild(h("div", { class: "needs" }, h("b", { text: "확인할 것" }), h("ul", null, m.needs.map(function (n) { return h("li", { text: n }); }))));
@@ -157,6 +158,13 @@
         box.appendChild(V().empty({ icon: Q ? "search" : "filter", title: Q ? "'" + Q.trim() + "'에 맞는 혜택이 없어요" : F.saved ? "저장하거나 진행 중인 혜택이 없어요" : "이 필터에 맞는 혜택이 없어요",
           text: Q ? "다른 낱말이나 첫 자음(예: ㅊㄴ)으로 찾아보세요." : "필터를 줄이면 더 많은 후보를 볼 수 있어요.",
           actions: [V().btn(Q ? "검색어 지우기" : "필터 해제", function () { if (Q) { Q = ""; inp.value = ""; clr.hidden = true; paintList(); inp.focus(); } else { F = JSON.parse(JSON.stringify(F0)); HK.rerender(); } }, "ghost")] }));
+        return;
+      }
+      if (!whole && !Q.trim() && !anyFilter() && SORT === "rec" && list.length > FIRST + 5) {
+        var top = S.safe(function () { return root.Core.worth.first(list, FIRST); }) || list.slice(0, FIRST);
+        bar.innerHTML = ""; bar.appendChild(h("span", null, "돈으로 받는 것·급한 것부터 ", h("b", { text: top.length + "개" }), "예요"));
+        top.forEach(function (m) { box.appendChild(card(m)); });
+        after.appendChild(h("button", { type: "button", class: "btn ghost block", "data-fk": "b-all", onclick: function () { whole = true; shown = PAGE; paintList(); bar.scrollIntoView({ block: "center" }); } }, "후보 " + list.length + "개 모두 보기"));
         return;
       }
       list.slice(0, shown).forEach(function (m) { box.appendChild(card(m)); });

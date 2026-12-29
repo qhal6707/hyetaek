@@ -391,12 +391,43 @@
     MODE = m; HK.rerender(); window.scrollTo(0, 0);
     var b = document.querySelector('[role=radiogroup][aria-label="청약 보기"] [aria-checked=true]'); if (b) b.focus();
   }
+  /* 오늘 화면(웹판) 맨 위: 접수가 가까운 공고 3개 + 내 가점 */
+  function short(s) { return ({ "충청북도": "충북", "충청남도": "충남", "전라북도": "전북", "전라남도": "전남", "경상북도": "경북", "경상남도": "경남", "전남광주통합특별시": "전남·광주" })[s] || String(s || "").replace(/(특별자치시|특별자치도|특별시|광역시|도)$/, ""); }
+  function wantText() { var w = S.profile.apply.wantSido || []; return w.length ? w.slice(0, 3).map(short).join("·") + (w.length > 3 ? " 외 " + (w.length - 3) + "곳" : "") : "전국"; }
+  function scored() { var a = S.profile.apply || {}; return !!(a.hasBank || a.dependents || a.married || a.ownsNow || a.lastDisposal); }   // 가점 칸을 한 번이라도 채웠는지
+  function near() {
+    return S.annList().map(function (a) { var e = S.annUpcoming(a).filter(function (x) { return x.key !== "winner"; })[0]; return e ? { a: a, e: e, d: u.diffDays(S.today, e.date) } : null; })
+      .filter(Boolean).sort(function (x, y) { return x.d - y.d; });
+  }
+  function hero(view) {
+    var all = near(), wk = all.filter(function (x) { return x.d <= 7; }), list = (wk.length ? wk : all).slice(0, 3), P = HK.p;
+    var box = h("section", { class: "hero apply-hero", "aria-labelledby": "view-title" },
+      h("h2", { id: "view-title", tabindex: "-1", text: wk.length ? "일주일 안에 접수하는 청약은?" : "다음 청약은 언제일까요?" }),
+      h("p", { text: wantText() + " · " + (wk.length ? "7일 안에 접수 일정이 있는 공고 " + wk.length + "개" : all.length ? "7일 안에는 없고, 다음 접수는 이거예요." : "마감 전 공고가 아직 없어요. 지역을 넓혀 보세요.") }));
+    if (list.length) box.appendChild(h("ul", { class: "week", "aria-label": "가까운 청약 일정" }, list.map(function (x, i) {
+      var when = x.d === 0 ? "오늘" : x.d === 1 ? "내일" : "D-" + x.d, ps = (x.a.types || []).map(function (t) { return t.price || 0; }), hi = ps.length ? Math.max.apply(null, ps) : 0, pr = hi ? "분양가 최고 " + money(hi).replace(/ /g, "\u00a0") : "", sub = short(x.a.sido) + " · " + x.e.label + (pr ? ", " + pr : "");
+      return h("li", null, h("button", { type: "button", class: "week-btn" + (i === 0 ? " first" : ""), "data-fk": "ah-" + x.a.id, "aria-label": when + " " + u.fmtDate(x.e.date) + ", " + x.a.name + ", " + sub + ". 열기", onclick: function () { openAnn(x.a); } },
+        h("span", { class: "when" }, h("b", { text: when }), h("span", { text: u.fmtDate(x.e.date) })),
+        h("span", { class: "what" }, h("b", { text: x.a.name }), h("span", { text: short(x.a.sido) + " · " + x.e.label }), pr ? h("span", { text: pr }) : null),
+        h("span", { class: "go", "aria-hidden": "true" }, h("span", { class: "go-t", text: "열기" }), u.icon("right", "sm"))));
+    })));
+    box.appendChild(h("div", { class: "actions" },
+      all.length > list.length ? h("button", { type: "button", class: "btn on-brand", "data-fk": "ah-all", onclick: function () { MODE = "ann"; location.hash = "#/apply"; } }, "공고 " + all.length + "개 모두 보기") : null,
+      h("button", { type: "button", class: "btn on-brand", "data-fk": "ah-reg", onclick: openRegions }, u.icon("pin", "sm"), (S.profile.apply.wantSido || []).length ? "지역 바꾸기" : "지역 고르기")));
+    view.appendChild(box);
+    var inp = input(), r = inp.ok && scored() ? G().total(inp.o) : null;
+    view.appendChild(h("section", { class: "card score-card", "aria-labelledby": "sc-h" }, h("div", { class: "row" },
+      h("div", { class: "grow" }, h("h2", { id: "sc-h", text: r ? "내 청약 가점" : "내 청약 가점은 몇 점일까요?" }),
+        r ? h("p", { class: "big" }, h("b", { text: String(r.total) }), " / 84점") : h("p", { class: "sub", text: "집·가족·통장 세 가지만 답하면 바로 나와요." })),
+      h("button", { type: "button", class: "btn soft", "data-fk": "ah-score", onclick: r ? function () { MODE = "score"; location.hash = "#/apply"; } : openEasy }, r ? "풀이 보기" : "계산하기"))));
+  }
+  if (!S.toss) HK.applyHero = hero;
   /* 공고 화면 맨 위의 작은 가점 블록 */
   function scoreMini(view) {
     var inp = input(), g = G();
     var box = h("section", { class: "hero mini", "aria-labelledby": "view-title" },
       h("h2", { id: "view-title", tabindex: "-1", text: (S.isFamily() ? S.whoLabel() + "의 " : "내 ") + "청약 가점은 몇 점일까요?" }));
-    if (inp.ok) {
+    if (inp.ok && scored()) {
       var r = g.total(inp.o);
       box.appendChild(h("div", { class: "row" },
         h("div", { class: "score", "aria-label": "가점 " + r.total + "점, 84점 만점" }, h("b", { text: String(r.total) }), h("span", { text: "/ 84점" })),
@@ -421,7 +452,7 @@
     }
     scoreMini(view);
     var want = S.profile.apply.wantSido || [];
-    view.appendChild(h("div", { class: "section-h" }, h("h2", { text: "희망 지역에 어떤 공고가 있을까요?" })));
+    view.appendChild(h("div", { class: "section-h" }, h("h2", { text: want.length ? "희망 지역에 어떤 공고가 있을까요?" : "전국에 어떤 공고가 있을까요?" })));
     view.appendChild(h("div", { class: "chips" }, want.map(function (s) { return h("span", { class: "chip", "aria-pressed": "true", style: "cursor:default", text: s }); }),
       h("button", { type: "button", class: "chip", onclick: openRegions }, u.icon("pin"), want.length ? "지역 바꾸기" : "지역 고르기")));
     var box = h("div"); view.appendChild(box); annSection(box);
@@ -429,10 +460,8 @@
     view.appendChild(h("p", { class: "foot-note", text: "접수 일정과 자격은 입주자모집공고문이 기준이에요." }));
   }
   function annSection(view) {
-    var want = S.profile.apply.wantSido || [];
     if (V().dataGate(view)) return;
     var st = V().staleNotice(); if (st) view.appendChild(st);
-    if (!want.length) { view.appendChild(V().empty({ tone: "brand", icon: "pin", title: "희망 지역을 고르면 공고를 보여 드려요", text: "접수 일정과 1순위 요건 점검표를 지역별로 모아 드려요.", actions: [V().btn("지역 고르기", openRegions, "primary", "pin")] })); return; }
     var list = S.annList();
     if (!list.length) { view.appendChild(V().empty({ icon: "calendar", title: "지금 접수 중이거나 예정인 공고가 없어요", text: "고른 지역에 마감 전 공고가 없어요. 다른 지역도 함께 보거나 자료가 새로 들어오면 다시 확인해 보세요.", actions: [V().btn("다른 지역 보기", openRegions, "ghost", "pin")] })); return; }
     var nr = list.filter(isRest).length;

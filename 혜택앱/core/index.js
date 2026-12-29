@@ -2,7 +2,7 @@
    브라우저에서는 MANIFEST.txt 순서대로 불러온 뒤 마지막에 이 파일을 불러온다. v2 공개 API 는 API_V2.md 참고. */
 (function (root, factory) {
   var NAMES = ["date", "region", "vocab", "profile", "match", "apply", "ics", "reminders", "data",
-    "ui", "track", "text", "glossary", "search", "calendar", "share", "home", "income", "guideData", "guide"];
+    "ui", "track", "text", "glossary", "search", "calendar", "share", "home", "worth", "income", "guideData", "guide"];
   var FILE = { guideData: "guide_data" };
   if (typeof module === "object" && module.exports) {
     var mods = {};
@@ -26,7 +26,7 @@
     apply: P.apply, ics: P.ics, reminders: P.reminders, data: P.data,
     ui: P.ui, track: P.track, text: P.text, glossary: P.glossary, search: P.search, calendar: P.calendar, share: P.share,
     home: { digest: H.digest, incomeStep: H.incomeStep, applyPatch: H.applyPatch, FIELDS: H.FIELDS },
-    whatIf: H.whatIf, income: P.income, guide: P.guide
+    whatIf: H.whatIf, income: P.income, worth: P.worth, guide: P.guide
   };
   Core.match.NEEDS = M.NEEDS;
   Core.match.hints = H.hints;

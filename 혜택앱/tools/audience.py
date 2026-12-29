@@ -8,8 +8,10 @@
 """
 from __future__ import annotations
 
+import json
 import re
 from datetime import date
+from pathlib import Path
 
 BIZ_TAGS, FARM_TAGS = {"founder"}, {"farmer"}
 
@@ -102,10 +104,14 @@ _CHILD = re.compile(r"아동|영유아|유아|영아|어린이|보육|육아|양
 _NOT_CHILD = re.compile(r"노인|경로|어르신|무료\s?급식|결식\s?(노인|우려)|대학|장애인|검정고시|교사|교직원|종사자|일자리")
 CHILD_WANT = ["child", "grandparent", "multi_child", "single_parent"]
 _MIXED = re.compile(r"취약계층|교통약자|저소득|수급|등\s|및|·|,|ㆍ|/")   # 대상이 여럿 섞인 이름은 한 조건으로 좁히지 않는다
+_ETC_JOB = re.compile(r"1인\s?(자영업자|소상공인)\s?등|고용보험\s?미적용자|소상공인[·ㆍ]?농어업인")   # '등'이 직업에만 붙어 대상(임산부)은 하나인 이름
+_SICK_EGG = re.compile(r"영구\s?불임")                                  # 암 치료 등으로 불임이 예상되는 환자용
 _FOR_OTHERS = re.compile(r"봉양|효도|효행|임신\s?준비|가임|예비\s?부모|부양")   # 당사자가 아닌 사람·아직 아닌 사람이 받는 것
 _SENIOR = re.compile(r"노인|어르신|경로|독거노인|기초연금|시니어|고령자")
 
 
+_YOUTH = re.compile(r"청년")
+_YOUTH_NOT = re.compile(r"신혼|부부|중장년|청년회|주민|시민")
 _BASIC = re.compile(r"^(의료급여|생계급여)|기초생활\s?(보장\s?)?수급")          # 중위소득 50% 이하만 받는 것
 
 
@@ -113,7 +119,7 @@ def _undo(b: dict) -> None:
     """지난번에 채운 조건을 되돌린다(이전 값을 다시 쓰는 항목도 새 규칙으로 다시 매기려고)."""
     t = b.get("tags") or {}
     for key, vals in (b.pop("auto", None) or {}).items():
-        t[key] = None if key == "ageMin" else [v for v in t.get(key) or [] if v not in vals]
+        t[key] = None if key in ("ageMin", "ageMax", "gender") else [v for v in t.get(key) or [] if v not in vals]
 
 
 def fill_needs(b: dict) -> bool:
@@ -126,6 +132,19 @@ def fill_needs(b: dict) -> bool:
         return True
     if _FOR_OTHERS.search(name):
         return False
+    st0 = t.get("status")
+    if re.search(r"장애인\s?가정.{0,4}출산", name) and not st0:
+        t["status"] = ["disabled"]
+        b["auto"] = {"status": ["disabled"]}
+        return True
+    if _SICK_EGG.search(name) and not t.get("status"):
+        t["status"] = ["illness", "infertility"]
+        b["auto"] = {"status": ["illness", "infertility"]}
+        return True
+    if re.search(r"난자\s?(동결|냉동)", name) and "정자" not in name and not t.get("gender"):
+        t["gender"] = "F"
+        b["auto"] = {"gender": "F"}
+        return True
     child = bool(_CHILD.search(name)) and not _NOT_CHILD.search(name)
     st = set(t.get("status") or [])
     if child and st <= {"worker", "student"} and not any(rx.search(name) for _, rx, _v in _NEED):
@@ -136,13 +155,15 @@ def fill_needs(b: dict) -> bool:
         return False
     auto: dict = {}
     hit = [(k, v) for k, rx, v in _NEED if rx.search(name)]
-    if hit and not (_MIXED.search(name) and len(hit) == 1):
+    if hit and not (_MIXED.search(_ETC_JOB.sub("", name)) and len(hit) == 1):
         if len({k for k, _ in hit}) == 1:      # 상황과 가구가 섞이면 '둘 다 맞아야' 가 되므로 건드리지 않는다
             auto[hit[0][0]] = sorted({x for _, v in hit for x in v})
     if _BASIC.search(name) and not _MIXED.search(name) and not t.get("incomeBands"):
         auto["incomeBands"] = ["b50"]
     if _SENIOR.search(name) and not hit and not _MIXED.search(name) and t.get("ageMin") is None and t.get("ageMax") is None:
         auto["ageMin"] = 60                    # 60세부터인 사업도 있어 넉넉하게
+    if _YOUTH.search(name) and not _YOUTH_NOT.search(name) and t.get("ageMin") is None and t.get("ageMax") is None:
+        auto.update(ageMin=18, ageMax=49)      # 지자체마다 34·39·45·49세로 달라 넉넉하게
     if not auto:
         return False
     t.update(auto)
@@ -182,6 +203,7 @@ def is_low(b: dict) -> bool:
 _PLACE = [
     (re.compile(r"광주(도시관리공사|환경공단|교통공사)"), "전남광주통합특별시"),
     (re.compile(r"남도장학회"), "전남광주통합특별시"),
+    (re.compile(r"녹색에너지연구원"), "전남광주통합특별시"),
     (re.compile(r"벡스코"), "부산광역시"),
     (re.compile(r"경남동행론"), "경상남도"),
     (re.compile(r"신서천발전본부"), "충청남도"),
@@ -191,14 +213,110 @@ _PLACE = [
 
 def fill_place(b: dict) -> bool:
     r = b.get("region")
-    if not isinstance(r, dict) or r.get("sido"):
+    if not isinstance(r, dict):
         return False
+    if r.get("sido"):           # 복지로: '경기도 경기도 안양시 청년정책관' 처럼 부서 앞에만 시군구가 적힌 것
+        m = None if r.get("sigungu") else re.match(r"(\S+)\s+\1\s+(\S+[시군구])(\s|$)", str(b.get("agency") or ""))
+        if m:
+            r["sigungu"] = m.group(2)
+        return bool(m)
     text = f"{b.get('agency') or ''} {b.get('name') or ''}"
     for rx, sido in _PLACE:
         if rx.search(text):
             r["sido"] = sido
             return True
     return False
+
+
+# 많이 찾고 금액·효용이 큰 것(big 4 > 3 > 2 > 1). 앱이 '먼저 볼 것'을 고를 때 쓴다. 자격 판정과는 상관없다.
+# 정부24 조회수 상위와 돈·주거·일자리·육아 성격을 보고 2026-12-29에 정했다. low=소득이 낮다고 고른 사람에게만 앞세운다.
+_BIG = [
+    (4, True, r"^생계급여$|^긴급복지\s?생계지원$|^주거급여\s?\(|^의료급여\s?\(의료급여\)$"),          # 당장 생활이 걸린 돈
+    (4, False, r"^구직급여$|^육아휴직급여$|^부모급여\s?지원$|^첫만남이용권|^기초연금$|^청년\s?월세\s?(한시\s?)?(특별\s?)?지원|^서울시\s?청년\s?월세"),
+    (3, False, r"^청년\s?월세\s?(한시\s?)?(특별\s?)?지원|^서울시\s?청년\s?월세|^K-패스$|^국민내일배움카드$|^근로·자녀장려금$|^청년미래적금$|^국민취업지원제도$|^구직급여$|^육아휴직급여$|^부모급여\s?지원$|^아동수당$|^첫만남이용권|^기초연금$|^노령연금$|^국가장학금\s?Ⅰ유형|청년\s?문화(예술)?\s?패스|청년만원\+문화패스"),
+    (2, False, r"청년.{0,12}(월세|임차료|주거비)|청년.{0,14}(이사비|중개보수)|신혼부부.{0,12}(월세|주거비|임차료)|출산\s?(지원금|장려금|축하금)|산후조리\s?(비|경비|비용)|산후조리원?비|임산부.{0,6}교통비|전입\s?(지원금|장려금|축하금)|"
+               r"구직\s?(활동\s?)?(지원금|수당)|면접\s?(수당|정장|비)|청년수당|청년\s?기본소득|어르신.{0,8}(교통비|교통카드)|어르신.{0,14}임플란트|노인\s?(의치|일자리)|^노인맞춤돌봄|(어린이|65세\s?이상).{0,8}국가\s?예방접종|^임신.?출산\s?진료비|^탄소중립포인트제|^평생교육이용권|^주거급여"),
+    (1, False, r"시험\s?응시료|자격증?.{0,8}응시료|응시료\s?지원|교통비\s?지원|지역화폐|사랑상품권|안전보험|마음건강|마음투자|^에너지캐시백|주택용\s?에너지캐시백|K-디지털\s?트레이닝|대상포진|건강검진비?\s?지원|점심밥|무료\s?법률상담|행복주택|매입임대|전세임대|통합공공임대|국민임대|장기전세"),
+    (3, True, r"^생계급여$|^주거급여\s?\(|청년내일저축계좌\)?$|^의료급여\s?\(의료급여\)$|^에너지바우처$|통합문화이용권\(문화누리카드\)$|통신요금\s?감면$|전기\s?요금\s?복지할인|^긴급복지\s?생계지원$"),
+]
+_BIG = [(n, low, re.compile(rx)) for n, low, rx in _BIG]
+
+
+# 돈으로 받는 것(현금·환급·포인트·이용권). 빌리는 돈, 깎아 주는 것, 상담·교육, 사고가 나야 받는 것은 아니다.
+_CASH = re.compile(r"지원금|수당|장려금|축하금|격려금|급여|월세|임차료|주거비|이사비|중개보수|환급|생활비|생계지원|기본소득|연금|장학금|등록금|응시료|면접비|치료비|의료비|검사비|진료비|교통비|교통카드|K-패스|바우처|이용권|문화(예술)?\s?패스|만원\+|누리카드|복지카드|포인트|적금|저축계좌|첫만남|산후조리비|산후조리\s?(경비|비용)|에너지\s?캐시백")
+_NOT_CASH = re.compile(r"감면|할인|면제|대출|융자|이자|보증|대여|상담|훈련|교육|보험|추모|장사시설|장례|사망|유공|보훈|참전|재해|피해|포상|운영|설치|체납|압류|상환")
+
+
+def fill_cash(b: dict) -> bool:
+    b.pop("cash", None)
+    name = str(b.get("name") or "")
+    if _CASH.search(name) and not _NOT_CASH.search(name):
+        b["cash"] = True
+        return True
+    return False
+
+
+_MANUAL = Path(__file__).resolve().parent / "manual_benefits.json"
+
+
+def add_manual(items: list[dict], today: str | None = None, path: Path | None = None) -> int:
+    """공공데이터에 아직 없는 큰 제도를 손으로 넣는다. 공공데이터에 replacedBy 이름이 새로 올라오거나(newStart 뒤 접수) until 이 지나면 저절로 빠진다."""
+    today, path = today or date.today().isoformat(), path or _MANUAL
+    items[:] = [b for b in items if b.get("source") != "notice"]
+    if not path.is_file():
+        return 0
+    n = 0
+    for x in json.loads(path.read_text(encoding="utf-8")):
+        rule = x.pop("_rule")
+        real = any(re.search(rule["replacedBy"], str(b.get("name"))) and not (b.get("region") or {}).get("sido")
+                   and max(str((b.get("deadline") or {}).get("start") or ""), str((b.get("deadline") or {}).get("end") or "")) >= rule["newStart"] for b in items)
+        if not real and today <= rule["until"]:
+            items.append(x)
+            n += 1
+    return n
+
+
+def fill_big(b: dict) -> bool:
+    b.pop("big", None)
+    b.pop("bigLow", None)
+    name = str(b.get("name") or "")
+    if re.match(r"\(?\s?(변경|중지)", name):      # 이미 받는 사람의 변경 신고
+        return False
+    for n, low, rx in sorted(_BIG, key=lambda x: -x[0]):
+        if rx.search(name):
+            b["big"] = n
+            if low or re.search(r"의료급여|수급자|수급권자|저소득", name):
+                b["bigLow"] = True
+            return True
+    return False
+
+
+# 이름이 달라 hide_same 이 못 찾는 같은 사업(남기는 쪽 이름 → 접는 쪽 이름). 남기는 쪽이 자료에 있을 때만 접는다
+_ALIAS = [
+    (r"^K-패스$", r"^대중교통비\s?환급\s?지원\(모두의카드\)$"),
+    (r"^국민내일배움카드$", r"^국민내일배움카드제"),
+    (r"^자산형성지원사업\(청년내일저축계좌\)$", r"^청년내일저축계좌$"),
+    (r"^통합문화이용권\(문화누리카드\)$", r"^통합문화이용권(\(문화누리카드\)\s?서비스)?$"),
+    (r"^생계급여$", r"^생계급여\(맞춤형\s?급여\)$"),
+    (r"^국가장학금\s?Ⅰ유형", r"^국가장학금\(Ⅰ,\s?Ⅱ유형\)$"),
+    (r"^기존주택\s?매입임대주택", r"^기존주택등\s?매입임대주택"),
+    (r"^통합공공임대주택\s?공급$", r"^통합공공임대$"),
+    (r"^전국민\s?마음투자\s?지원$", r"^정신건강\s?심리상담\s?바우처사업$"),
+    (r"^취약계층\s?통신요금감면$", r"^이동통신요금감면$"),
+]
+
+
+def hide_alias(items: list[dict]) -> int:
+    nat = [b for b in items if not (b.get("region") or {}).get("sido") and not b.get("kind")]
+    n = 0
+    for keep, drop in _ALIAS:
+        if not any(re.search(keep, str(b.get("name"))) for b in nat):
+            continue
+        for b in nat:
+            if not b.get("kind") and re.search(drop, str(b.get("name"))):
+                b["kind"] = "minor"
+                n += 1
+    return n
 
 
 _SOURCE_ORDER = {"gov24": 0, "welfare_local": 1, "welfare_central": 2}
@@ -236,11 +354,13 @@ def fill_kind(items: list[dict]) -> dict[str, int]:
         b.pop("kind", None)
         _undo(b)
         fill_place(b)
+        fill_big(b)
+        fill_cash(b)
         k = "minor" if is_low(b) else kind_of(b)
         if k:
             b["kind"] = k
             n[k] = n.get(k, 0) + 1
         if k not in ("biz", "farm") and fill_needs(b):
             n["needs"] = n.get("needs", 0) + 1
-    n["same"] = hide_same(items)
+    n["same"] = hide_same(items) + hide_alias(items)
     return n

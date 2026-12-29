@@ -267,6 +267,13 @@ html.hc .needs{border:var(--bw) solid var(--warn-ink)}
   font-weight:800;font-size:1rem;color:var(--ink-2);cursor:pointer;text-align:left}
 .expander .icon{transition:transform var(--t) ease-out}
 .expander[aria-expanded="true"] .icon{transform:rotate(180deg)}
+.amount{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:10px;font-size:.875rem;color:var(--muted);line-height:1.4}
+.amount b{font-size:1.125rem;font-weight:800;color:var(--ok);letter-spacing:-0.02em}
+.score-card .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.score-card .grow{flex:1 1 11rem;min-width:0}
+.score-card .sub{margin:4px 0 0}
+.score-card .big{font-size:1rem;color:var(--ink-2);margin-top:2px}
+.score-card .big b{font-size:1.75rem;font-weight:800;color:var(--brand-strong);letter-spacing:-0.02em}
 .bcard .actions{margin-top:12px}
 .bcard .actions .btn{flex:1 1 8.5rem}
 /* 간편 보기: 카드에는 이름·상태·D-day·큰 버튼 2개만 */

@@ -13,7 +13,7 @@
     senior: "어르신", youth: "청년" };
   var GENDER = { M: "남성", F: "여성" };
   var SOURCES = { gov24: "공공서비스(혜택) 정보", welfare_central: "중앙부처 복지서비스", welfare_local: "지자체 복지서비스",
-    scholar: "학자금 지원 정보", youth: "청년정책" };
+    scholar: "학자금 지원 정보", youth: "청년정책", notice: "앱에서 정리한 정부 발표" };
   /* 신청 진행 상태(v2). 순서 = 진행 순서, skip 은 '관심 없어요'(목록에서 숨김) */
   var TRACK = { interested: "관심 있어요", preparing: "준비하는 중", applied: "신청했어요", waiting: "결과 기다려요", done: "끝났어요", skip: "관심 없어요" };
   function has(obj, k) { return Object.prototype.hasOwnProperty.call(obj, k); }

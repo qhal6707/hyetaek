@@ -29,6 +29,11 @@ FX = Path(__file__).resolve().parent / "fixtures"
 KEY = "TestKey+/=ABCdef0123456789"   # 가짜 키(마스킹 확인용)
 
 
+import audience  # noqa: E402
+from pathlib import Path as _P  # noqa: E402
+audience._MANUAL = _P("없음.json")      # 손으로 넣는 안내 카드는 test_audience 에서 따로 본다
+
+
 def fx(name: str) -> bytes:
     return (FX / name).read_bytes()
 

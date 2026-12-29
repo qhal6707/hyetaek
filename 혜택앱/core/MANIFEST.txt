@@ -6,6 +6,7 @@ guide.js
 region.js
 vocab.js
 profile.js
+worth.js
 match.js
 apply.js
 ics.js

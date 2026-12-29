@@ -1,9 +1,9 @@
 /* Core.match / Core.dedupe — 프로필과 혜택 목록을 맞춰 본다(SPEC 3).
    결과는 "해당될 수 있어요"(maybe) / "확인이 필요해요"(check) 두 단계뿐. 프로필이 비어 있으면 그 조건으로 빼지 않고 needs 에 적는다. */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./date.js"), require("./region.js"), require("./vocab.js"));
-  else { root.HkCore = root.HkCore || {}; root.HkCore.match = factory(root.HkCore.date, root.HkCore.region, root.HkCore.vocab); }
-})(typeof self !== "undefined" ? self : this, function (D, R, V) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./date.js"), require("./region.js"), require("./vocab.js"), require("./worth.js"));
+  else { root.HkCore = root.HkCore || {}; root.HkCore.match = factory(root.HkCore.date, root.HkCore.region, root.HkCore.vocab, root.HkCore.worth); }
+})(typeof self !== "undefined" ? self : this, function (D, R, V, W) {
   "use strict";
 
   /* 사용자에게 보일 "확인할 것" 문구(한 곳에서 관리) */
@@ -136,7 +136,7 @@
     var special = b.kind === "special";      // 앱에 고를 칸이 없는 특정인용: 맞다고 말하지 않고 맨 뒤로
     if (special) pushU(needs, NEEDS.special);
     var level = (exact >= 1 && !needs.length && !restr.length) ? "maybe" : "check";
-    var out = { benefit: b, level: level, reasons: reasons, needs: needs, dday: ddayOf(b, todayISO), exact: exact };
+    var out = { benefit: b, level: level, reasons: reasons, needs: needs, dday: ddayOf(b, todayISO), exact: exact, pri: W.priority(b, p, todayISO) };
     if (special) out.special = true;
     return out;
   }
@@ -144,6 +144,7 @@
   function strCmp(a, b) { a = String(a || ""); b = String(b || ""); return a < b ? -1 : a > b ? 1 : 0; }
   function compare(x, y) {
     if (!x.special !== !y.special) return x.special ? 1 : -1;
+    if ((x.pri || 0) !== (y.pri || 0)) return (y.pri || 0) - (x.pri || 0);      // 많이 찾고 큰 것 먼저(자료의 big)
     if (x.level !== y.level) return x.level === "maybe" ? -1 : 1;
     if (x.exact !== y.exact) return y.exact - x.exact;
     var dx = x.dday === null ? Infinity : x.dday, dy = y.dday === null ? Infinity : y.dday;

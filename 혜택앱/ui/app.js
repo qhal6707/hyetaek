@@ -2,7 +2,7 @@
 (function (root) {
   "use strict";
   var HK = root.HK, u = HK.u, h = u.h, S = HK.S;
-  var TABS = [["today", "오늘", "sun"], ["benefits", "혜택", "gift"], ["apply", "청약", "home"], ["list", "내 목록", "list"], ["me", "내 정보", "user"]];
+  var TABS = [["today", "오늘", "sun"], ["apply", "청약", "home"], ["benefits", "혜택", "gift"], ["list", "내 목록", "list"], ["me", "내 정보", "user"]];
   if (S.toss) { TABS = TABS.filter(function (t) { return t[0] !== "apply"; }); delete HK.screens.apply; }   // 토스판: 청약 없음(앱인토스 부동산 분양 온보딩 제한)
   var app, bar, view, tabbar, current = null;
 
