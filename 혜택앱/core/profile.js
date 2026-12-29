@@ -16,6 +16,7 @@
 
   function defaultProfile() {
     return { v: 2, label: DEFAULT_LABEL, birth: null, gender: null, sido: null, sigungu: null, incomeBand: "unknown", household: [], status: [],
+      tagsDone: false,   // 상황·가구를 묻는 화면을 끝냈는지. true 면 안 고른 것은 "해당 없음"
       apply: { wantSido: [], married: false, marriage: null, ownsNow: false, lastDisposal: null, dependents: 0, hasBank: false,
         bankJoin: null, spouseJoin: null, householder: null, wonWithin5y: null, housesOwned: null },
       settings: { notifyHour: 9, quietHours: true, leadDays: [7, 1, 0] },
@@ -85,6 +86,7 @@
       incomeBand: C.enumOf(p.incomeBand, "incomeBand", V.INCOME_BANDS.concat(["unknown"]), "unknown"),
       household: C.tags(p.household, "household", V.HOUSEHOLD_KEYS),
       status: C.tags(p.status, "status", V.STATUS_KEYS),
+      tagsDone: C.bool(p.tagsDone, "tagsDone", false),
       apply: {
         wantSido: C.strList(a.wantSido, "apply.wantSido").map(function (x) { return C.sido(x, "apply.wantSido"); }).filter(Boolean),
         married: C.bool(a.married, "apply.married", false),

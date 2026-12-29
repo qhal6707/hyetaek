@@ -38,15 +38,17 @@
       fill();
       return [h("div", { class: "field" }, h("label", { for: "ob-sido", text: "시도" }), sido), h("div", { class: "field" }, h("label", { for: "ob-sgg", text: "시군구" }), sg)];
     } },
-    { q: "해당하는 걸 모두 골라 주세요", help: "하나도 없으면 그냥 넘어가도 돼요. 고른 것과 맞는 혜택을 먼저 보여 드려요.",
-      why: "한부모 가족·다자녀·구직 중처럼 상황을 대상으로 하는 혜택이 많아요. 고르지 않으면 그런 혜택은 '확인이 필요해요'로 보여 드려요.", body: function () {
+    { q: "해당하는 걸 모두 골라 주세요", help: "해당하는 것만 누르고, 없으면 그냥 다음으로 넘어가세요. 안 누른 상황의 혜택은 보여 드리지 않아요.",
+      why: "한부모 가족·다자녀·구직 중처럼 상황을 대상으로 하는 혜택이 많아요. 사장님·농어업인 전용 지원도 많아서, 해당하지 않으면 목록에서 빼 드려요.", body: function () {
+      var WORK = { founder: "사업·장사를 해요 (준비 중 포함)", farmer: "농사·어업을 해요" }, mine = {};
+      Object.keys(S.LABEL.status).forEach(function (k) { if (!WORK[k]) mine[k] = S.LABEL.status[k]; });
       function group(title, key, labels) {
         var c = h("div", { class: "chips big", role: "group", "aria-label": title });
         Object.keys(labels).forEach(function (k) { var b = chip(labels[k], draft[key].indexOf(k) >= 0, function (on) { toggleIn(draft[key], k, on); refreshChip(b); }); c.appendChild(b); });
         return [h("p", { class: "group-label", text: title }), c];
       }
       var all = Object.keys(S.LABEL.household).map(function (k) { return S.LABEL.household[k]; }).join(" ");
-      return [group("지금 상황", "status", S.LABEL.status), group("가구", "household", S.LABEL.household), P.termChips(all)];
+      return [group("사업이나 농사를 하고 계세요?", "status", WORK), h("p", { class: "hint", style: "margin:8px 2px 0", text: "누르지 않으면 사장님·농어업인용 지원은 안 보여요." }), group("지금 상황", "status", mine), group("가구", "household", S.LABEL.household), P.termChips(all)];
     } },
     { q: "가구 소득은 어느 구간인가요?", help: "기준 중위소득 대비 구간이에요. 건강보험료로 환산하지 않으니 대략 고르셔도 되고, 모르면 '모르겠어요'를 골라 주세요.",
       why: "많은 혜택이 '기준 중위소득 몇 % 이하'를 조건으로 써요. 여기서 고른 구간은 후보를 추리는 데만 쓰고, 실제 소득·재산 조사는 소관 기관이 해요.", body: function () {
@@ -135,6 +137,7 @@
   }
   function feat(ic, t, d) { return h("li", null, h("span", { class: "ic", "aria-hidden": "true" }, u.icon(ic)), h("span", null, h("b", { text: t }), h("span", { text: d }))); }
 
+  var ASK = 3;   // 상황·가구를 묻는 단계. 여기를 지나가면 안 고른 것은 해당 없음으로 본다
   function step(view, n, edit) {
     if (!draft) { draft = S.draft(); }
     var N = STEPS.length;
@@ -148,7 +151,7 @@
         : edit ? h("button", { type: "button", class: "iconbtn", onclick: function () { draft = null; location.hash = backTo(); } }, u.icon("close"), h("span", { text: "취소" }))
           : h("button", { type: "button", class: "iconbtn back", "aria-label": "처음 화면으로", onclick: function () { location.hash = S.onboarded() ? "#/today" : "#/start"; } }, u.icon("left"), h("span", { text: "이전" })),
       h("span", { class: "grow" }),
-      edit ? h("button", { type: "button", class: "iconbtn", onclick: function () { finish(true); } }, "저장")
+      edit ? h("button", { type: "button", class: "iconbtn", onclick: function () { if (n === ASK) draft.tagsDone = true; finish(true); } }, "저장")
         : h("button", { type: "button", class: "iconbtn", onclick: function () { finish(false); } }, "건너뛰기"));
     var last = n === N;
     view.appendChild(top); view.appendChild(bar);
@@ -163,7 +166,7 @@
     view.appendChild(h("div", { class: "ob-foot" },
       last ? h("p", { class: "privacy" }, u.icon("lock"), h("span", { text: "이 정보는 이 기기에만 저장돼요. 서버로 보내지 않고, 내 정보 탭에서 언제든 지울 수 있어요." })) : null,
       last && !edit ? h("button", { type: "button", class: "btn ghost", style: "margin-bottom:8px", onclick: sizeSheet }, u.icon("text", "sm"), "글씨가 작으면 여기서 키울 수 있어요") : null,
-      h("button", { type: "button", class: "btn primary", onclick: function () { if (last) finish(edit); else location.hash = (edit ? "#/edit/" : "#/step/") + (n + 1); } },
+      h("button", { type: "button", class: "btn primary", onclick: function () { if (n === ASK) draft.tagsDone = true; if (last) finish(edit); else location.hash = (edit ? "#/edit/" : "#/step/") + (n + 1); } },
         last ? (edit ? "저장하기" : "다 됐어요. 오늘 할 일 보기") : "다음")));
   }
 

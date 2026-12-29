@@ -16,7 +16,9 @@
     sigunguDetail: "사는 곳의 구·동까지 원문에서 확인하세요",
     regionText: "지역 조건은 원문에서 확인하세요",
     household: "가구 상황을 고르면 더 정확해져요",
-    status: "내 상황(임신·구직 등)을 고르면 더 정확해져요"
+    noHouse: "무주택 조건이 있어요. 원문에서 확인하세요",
+    status: "내 상황(임신·구직 등)을 고르면 더 정확해져요",
+    special: "이름에 적힌 대상(직업·상황)이 맞는지 원문에서 확인하세요"
   };
   var RESTRICTION_NEEDS = {
     "재산": "재산 기준은 원문에서 확인하세요",
@@ -46,11 +48,21 @@
     return D.diff(todayISO, dl.end);
   }
 
+  /* '아이를 키워요'를 안 눌렀어도 아이 지원이 맞는 사람: 임신·출산, 만 19세 미만 본인 */
+  function hasChild(p, age) {
+    var s = arr(p.status);
+    return s.indexOf("pregnant") >= 0 || s.indexOf("birth") >= 0 || (age !== null && age < 19);
+  }
+
   /* 혜택 하나 판정. 제외면 null */
   function judge(p, b, todayISO, age) {
     var t = b.tags || {}, reasons = [], needs = [], exact = 0;
     var dl = b.deadline || {};
     if (dl.type === "date" && D.isISO(dl.end) && dl.end < todayISO) return null;            // 마감 지남
+    /* 사업자용·농어업인용은 그렇다고 고른 사람에게만, 체험·견학 같은 것은 맞춤 목록에 넣지 않는다 */
+    if (b.kind === "minor") return null;
+    var job = b.kind === "biz" ? "founder" : b.kind === "farm" ? "farmer" : null;
+    if (job && arr(p.status).indexOf(job) < 0) return null;
 
     var amin = num(t.ageMin), amax = num(t.ageMax);
     if (amin !== null || amax !== null) {
@@ -99,21 +111,39 @@
     for (var g = 0; g < groups.length; g++) {
       var key = groups[g][0], labels = groups[g][1], want = arr(t[key]), mine = arr(p[key]);
       if (!want.length) continue;
-      if (!mine.length) { pushU(needs, groups[g][2]); continue; }           // 입력 안 함 = 모름, 빼지 않는다
+      if (key === "household" && want.indexOf("child") >= 0 && mine.indexOf("child") < 0 && hasChild(p, age)) mine = mine.concat(["child"]);
+      if (!mine.length) {
+        if (p.tagsDone === true) {                                          // 다 보고 안 골랐다 = 해당 없음
+          if (want.indexOf("no_house") < 0) return null;
+          pushU(needs, NEEDS.noHouse); continue;
+        }
+        pushU(needs, groups[g][2]); continue;                               // 아직 안 물어봄 = 모름, 빼지 않는다
+      }
+      if (key === "status" && job && want.indexOf(job) < 0) want = want.concat([job]);             // 사업자·농어업인용은 위에서 이미 맞춰 봄
       var both = want.filter(function (x) { return mine.indexOf(x) >= 0; });
-      if (!both.length) return null;
+      if (!both.length) {
+        if (want.indexOf("no_house") < 0) return null;
+        pushU(needs, NEEDS.noHouse); continue;                               // 무주택은 안 누르고 지나치기 쉬워(월세 지원 등) 빼지 않고 확인하게 한다
+      }
       both.forEach(function (x) { exact++; reasons.push({ kind: key, label: labels[x] || x }); });
     }
+
+    if (job && !arr(t.status).length) { exact++; reasons.push({ kind: "status", label: V.STATUS[job] }); }
 
     var restr = arr(b.textRestrictions);
     restr.forEach(function (kw) { pushU(needs, restrictionNeed(kw)); });
 
+    var special = b.kind === "special";      // 앱에 고를 칸이 없는 특정인용: 맞다고 말하지 않고 맨 뒤로
+    if (special) pushU(needs, NEEDS.special);
     var level = (exact >= 1 && !needs.length && !restr.length) ? "maybe" : "check";
-    return { benefit: b, level: level, reasons: reasons, needs: needs, dday: ddayOf(b, todayISO), exact: exact };
+    var out = { benefit: b, level: level, reasons: reasons, needs: needs, dday: ddayOf(b, todayISO), exact: exact };
+    if (special) out.special = true;
+    return out;
   }
 
   function strCmp(a, b) { a = String(a || ""); b = String(b || ""); return a < b ? -1 : a > b ? 1 : 0; }
   function compare(x, y) {
+    if (!x.special !== !y.special) return x.special ? 1 : -1;
     if (x.level !== y.level) return x.level === "maybe" ? -1 : 1;
     if (x.exact !== y.exact) return y.exact - x.exact;
     var dx = x.dday === null ? Infinity : x.dday, dy = y.dday === null ? Infinity : y.dday;

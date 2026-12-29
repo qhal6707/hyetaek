@@ -6,7 +6,7 @@
   "use strict";
   var INCOME = { b50: "중위소득 50% 이하", b75: "중위소득 51~75%", b100: "중위소득 76~100%", b200: "중위소득 101~200%", b200p: "중위소득 200% 초과" };
   var INCOME_BANDS = ["b50", "b75", "b100", "b200", "b200p"];
-  var HOUSEHOLD = { single: "1인 가구", single_parent: "한부모 가구", grandparent: "조손 가구", multi_child: "다자녀 가구",
+  var HOUSEHOLD = { child: "아이 키우는 집", single: "1인 가구", single_parent: "한부모 가구", grandparent: "조손 가구", multi_child: "다자녀 가구",
     multicultural: "다문화 가구", no_house: "무주택 세대", newcomer: "신규 전입" };
   var STATUS = { pregnant: "임신 중", birth: "출산·입양", infertility: "난임", disabled: "장애인", veteran: "국가보훈대상자",
     worker: "근로자", jobseeker: "구직자", founder: "창업(예정)자", student: "학생", farmer: "농어업인", illness: "질병·질환",

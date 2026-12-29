@@ -2,7 +2,7 @@
 (function (root) {
   "use strict";
   var HK = root.HK, u = HK.u, h = u.h, S = HK.S, P = HK.p, V = function () { return HK.v; };
-  var F0 = { maybe: false, soon: false, online: false, saved: false, cat: "" };
+  var F0 = { maybe: false, soon: false, online: false, saved: false, special: false, cat: "" };
   var F = JSON.parse(JSON.stringify(F0)), Q = "", SORT = "rec", moreOpen = false;
   var TAB = null;   // 마지막으로 본 보기(맞춤 혜택·상황별 할 일·숨은 돈 찾기)
   var open = {}, shown = 20, PAGE = 20;
@@ -50,6 +50,7 @@
     return list.filter(function (m) {
       var b = m.benefit, t = S.trackGet(b.id);
       if (t && t.s === "skip" && !F.saved) return false;
+      if (m.special && !F.special && !F.saved && !Q.trim()) return false;   // 특정인용은 접어 둔다(검색하면 나온다)
       if (F.maybe && m.level !== "maybe") return false;
       if (F.soon && !(m.dday != null && m.dday >= 0 && m.dday <= 14)) return false;
       if (F.online && !b.online) return false;
@@ -58,7 +59,7 @@
       return true;
     });
   }
-  function anyFilter() { return F.maybe || F.soon || F.online || F.saved || !!F.cat; }
+  function anyFilter() { return F.special || F.maybe || F.soon || F.online || F.saved || !!F.cat; }
   function sorted(list) {
     if (SORT !== "due") return list;
     return list.slice().sort(function (a, b) { var x = a.dday == null || a.dday < 0 ? 1e9 : a.dday, y = b.dday == null || b.dday < 0 ? 1e9 : b.dday; return x - y; });
@@ -84,14 +85,14 @@
   function match(view) {
     view.appendChild(V().disclaimer());
     if (V().dataGate(view)) { view.insertBefore(h("h2", { id: "view-title", tabindex: "-1", class: "sr-only", text: "혜택" }), view.firstChild); return; }
-    var all = S.matches(), maybe = all.filter(function (m) { return m.level === "maybe"; }).length;
+    var all = S.matches(), maybe = all.filter(function (m) { return m.level === "maybe"; }).length, nSpecial = all.filter(function (m) { return m.special; }).length;
     var who = S.profileLine(), miss = S.missingFields();
     view.appendChild(h("section", { class: "hero mini", "aria-labelledby": "view-title" },
       h("h2", { id: "view-title", tabindex: "-1", text: (S.isFamily() ? S.whoLabel() + "에게 " : "나에게 ") + "해당될 수 있는 혜택은?" }),
       h("p", { text: who.length ? who.slice(0, 3).join(" · ") + " 기준" : "아직 조건이 없어 모든 혜택을 '확인이 필요해요'로 보여 드려요." }),
       h("div", { class: "stats" },
         h("div", { class: "stat" }, h("b", { text: String(maybe) }), h("span", { text: "해당될 수 있어요" })),
-        h("div", { class: "stat" }, h("b", { text: String(all.length - maybe) }), h("span", { text: "확인이 필요해요" }))),
+        h("div", { class: "stat" }, h("b", { text: String(all.length - maybe - nSpecial) }), h("span", { text: "확인이 필요해요" }))),
       miss.length ? h("div", { class: "actions" }, h("button", { type: "button", class: "btn on-brand solid", onclick: function () { S.editFrom = "benefits"; location.hash = "#/edit/" + (miss[0] === "나이" ? 1 : miss[0] === "사는 곳" ? 2 : 4); } },
         u.icon("plus", "sm"), miss.join("·") + " 넣고 더 정확하게")) : null));
     var stale = V().staleNotice(); if (stale) view.appendChild(stale);
@@ -105,13 +106,13 @@
     view.appendChild(h("p", { class: "sr-only", id: "q-help", text: "첫 글자 자음만 넣어도 찾아요." }));
 
     // 필터(기본 1줄 + 더보기) · 정렬
-    var cats = {}; all.forEach(function (m) { var c = S.category(m.benefit); cats[c] = (cats[c] || 0) + 1; });
+    var cats = {}; all.forEach(function (m) { if (m.special && !F.special) return; var c = S.category(m.benefit); cats[c] = (cats[c] || 0) + 1; });
     function tchip(key, label, ic) { return h("button", { type: "button", class: "chip", "aria-pressed": F[key] ? "true" : "false", "data-fk": "f-" + key, onclick: function () { F[key] = !F[key]; shown = PAGE; HK.rerender(); HK.refocus("f-" + key); } }, ic ? u.icon(ic) : null, label); }
     var more = h("div", { class: "filters-more", id: "f-more", hidden: !moreOpen });
-    more.appendChild(h("div", { class: "chips", role: "group", "aria-label": "더 거르기" }, tchip("online", "온라인 신청", "phoneApp"), tchip("saved", "저장·진행 중", "bookmark")));
+    more.appendChild(h("div", { class: "chips", role: "group", "aria-label": "더 거르기" }, tchip("online", "온라인 신청", "phoneApp"), tchip("saved", "저장·진행 중", "bookmark"), nSpecial ? tchip("special", "특정 대상용 " + nSpecial + "개도 보기") : null));
     var cg = h("div", { class: "chips", role: "group", "aria-label": "분야" });
     [""].concat(S.CATS).forEach(function (c) {
-      var n = c ? cats[c] || 0 : all.length; if (c && !n) return;
+      var n = c ? cats[c] || 0 : all.length - (F.special ? 0 : nSpecial); if (c && !n) return;
       cg.appendChild(h("button", { type: "button", class: "chip", "aria-pressed": F.cat === c ? "true" : "false", "data-fk": "c-" + c, onclick: function () { F.cat = c; shown = PAGE; HK.rerender(); HK.refocus("c-" + c); } }, c || "전체 분야", " ", h("span", { class: "n", text: String(n) })));
     });
     more.appendChild(cg);
@@ -128,6 +129,8 @@
     var box = h("div", { class: "cards" });
     var after = h("div");
     view.appendChild(bar); view.appendChild(box); view.appendChild(after);
+    if (nSpecial && !F.special) view.appendChild(h("p", { class: "hint no-print", style: "margin:4px 2px 12px" }, "북한이탈주민·군인·산재·범죄 피해처럼 특정한 분만 받는 혜택 " + nSpecial + "개는 접어 뒀어요. ",
+      h("button", { type: "button", class: "btn text", "data-fk": "sp-open", onclick: function () { F.special = true; shown = PAGE; HK.rerender(); HK.refocus("f-special"); } }, "같이 보기")));
     view.appendChild(h("div", { class: "toolbar tail no-print" },
       h("button", { type: "button", class: "btn ghost", onclick: shareList }, u.icon("share", "sm"), "목록 공유"),
       h("button", { type: "button", class: "btn ghost", onclick: function () { root.print(); } }, u.icon("print", "sm"), "인쇄")));
@@ -141,7 +144,7 @@
       current = list;
       bar.innerHTML = "";
       bar.appendChild(h("span", null, Q.trim() ? "'" + Q.trim() + "' 검색 결과 " : "결과 ", h("b", { text: list.length + "개" }), anyFilter() ? " (필터 적용)" : "",
-        s.hidden ? " · 조건이 맞지 않아 뺀 " + s.hidden + "개" : ""));
+        s.hidden ? " · 내 조건과 다르거나 사업자용·체험이라 뺀 " + s.hidden + "개" : ""));
       if (anyFilter()) bar.appendChild(h("button", { type: "button", class: "btn text", onclick: function () { F = JSON.parse(JSON.stringify(F0)); HK.rerender(); } }, "필터 해제"));
       box.innerHTML = ""; after.innerHTML = "";
       if (!all.length) {

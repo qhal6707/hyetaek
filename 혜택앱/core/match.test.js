@@ -144,4 +144,37 @@ test("match 는 입력 배열을 바꾸지 않음", function () {
   var list = [B({ id: "z", name: "하" }), B({ id: "y", name: "가" })];
   M.match(prof(), list, TODAY); eq(list[0].id, "z");
 });
+test("사업자용·농어업인용은 고른 사람에게만", function () {
+  var biz = B({ kind: "biz" }), farm = B({ kind: "farm", tags: { status: ["farmer"] } });
+  eq(one(prof(), biz), null); eq(one(prof(), farm), null); eq(one(prof({ status: ["worker"] }), biz), null);
+  var r = one(prof({ status: ["founder"] }), biz);
+  eq(r.level, "maybe"); eq(r.reasons.length, 1);
+  eq(one(prof({ status: ["farmer"] }), farm).reasons.length, 1);
+  eq(one(prof({ status: ["founder"] }), farm), null);
+});
+test("체험·견학은 목록에 넣지 않는다", function () { eq(one(prof({ sido: "서울특별시" }), B({ kind: "minor" })), null); });
+test("특정인용은 해당된다고 말하지 않고 맨 뒤로", function () {
+  var p = prof({ sido: "서울특별시" }), reg = { sido: "서울특별시", sigungu: null };
+  var r = M.match(p, [B({ id: "a", kind: "special", region: reg }), B({ id: "b" })], TODAY);
+  eq(r.map(function (x) { return x.benefit.id; }), ["b", "a"]); eq(r[1].level, "check"); eq(r[1].special, true);
+});
+test("상황 단계를 끝냈으면 안 고른 것은 해당 없음", function () {
+  var b = B({ tags: { status: ["disabled"] } });
+  eq(one(prof(), b).needs, [M.NEEDS.status]);
+  eq(one(prof({ tagsDone: true }), b), null);
+});
+test("아이 지원: 키우는 집·임신·출산·19세 미만에게", function () {
+  var b = B({ tags: { household: ["child", "multi_child"] } });
+  eq(one(prof({ tagsDone: true }), b), null);
+  eq(one(prof({ tagsDone: true, household: ["child"] }), b).level, "maybe");
+  eq(one(prof({ tagsDone: true, status: ["pregnant"] }), b).level, "maybe");
+  eq(one(prof({ tagsDone: true, birth: "2012-01-01" }), b).level, "maybe");
+  eq(one(prof({ tagsDone: true, household: ["single"] }), b), null);
+});
+test("무주택 조건은 안 골랐어도 빼지 않고 확인하게 한다", function () {
+  var b = B({ tags: { household: ["no_house"] } });
+  eq(one(prof({ tagsDone: true }), b).needs, [M.NEEDS.noHouse]);
+  eq(one(prof({ tagsDone: true, household: ["child"] }), b).needs, [M.NEEDS.noHouse]);
+  eq(one(prof({ tagsDone: true, household: ["no_house"] }), b).level, "maybe");
+});
 T.run("match.test.js");

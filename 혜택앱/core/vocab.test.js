@@ -4,7 +4,7 @@ var test = T.test, eq = T.eq;
 
 test("SPEC 1 어휘와 같음", function () {
   eq(V.INCOME_BANDS, ["b50", "b75", "b100", "b200", "b200p"]);
-  eq(V.HOUSEHOLD_KEYS, ["single", "single_parent", "grandparent", "multi_child", "multicultural", "no_house", "newcomer"]);
+  eq(V.HOUSEHOLD_KEYS, ["child", "single", "single_parent", "grandparent", "multi_child", "multicultural", "no_house", "newcomer"]);
   eq(V.STATUS_KEYS, ["pregnant", "birth", "infertility", "disabled", "veteran", "worker", "jobseeker", "founder", "student", "farmer", "illness", "senior", "youth"]);
   eq(V.SOURCE_KEYS, ["gov24", "welfare_central", "welfare_local", "scholar", "youth"]);
 });

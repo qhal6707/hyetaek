@@ -33,6 +33,7 @@
       tags: { ageMin: numOrNull(t.ageMin), ageMax: numOrNull(t.ageMax), gender: t.gender === "M" || t.gender === "F" ? t.gender : null,
         incomeBands: listOf(t.incomeBands, V.INCOME_BANDS), household: listOf(t.household), status: listOf(t.status) },
       textRestrictions: listOf(b.textRestrictions),
+      kind: ["biz", "farm", "minor", "special"].indexOf(b.kind) >= 0 ? b.kind : null,   // 사업자용·농어업인용·체험/견학·특정인용(tools/audience.py). 없으면 개인용
       modified: dateOrNull(b.modified)
     };
   }

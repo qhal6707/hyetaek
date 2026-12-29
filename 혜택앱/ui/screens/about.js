@@ -3,7 +3,7 @@
   "use strict";
   var HK = root.HK, u = HK.u, h = u.h, S = HK.S, SITE = root.HK_SITE || {};
   function sourcesCard() {
-    var src = ((S.data.meta && S.data.meta.sources) || []).filter(function (s) { return s.status !== "skipped" || s.count; });   // 쓰지 않는 출처는 빼고
+    var src = ((S.data.meta && S.data.meta.sources) || []).filter(function (s) { return (s.status !== "skipped" || s.count) && !(S.toss && /^(applyhome|winscore)$/.test(s.id)); });   // 쓰지 않는 출처는 빼고(토스판은 청약 자료를 쓰지 않는다)
     return h("div", { class: "card" }, h("h2", { text: "어디서 온 자료인가요?" }),
       h("p", { class: "sub", text: "공공데이터포털에 공개된 자료를 그대로 옮겨 정리했어요. 기관명을 누르면 자료 안내 페이지가 열려요." }),
       src.length ? h("ul", { class: "linklist" }, src.map(function (s) {

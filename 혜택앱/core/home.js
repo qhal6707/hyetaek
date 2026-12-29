@@ -23,8 +23,8 @@
     { field: "birth", label: "나이", need: M.NEEDS.age, empty: function (p) { return !p.birth; } },
     { field: "sido", label: "사는 곳", need: M.NEEDS.sido, empty: function (p) { return !p.sido; } },
     { field: "incomeBand", label: "소득 구간", need: M.NEEDS.income, empty: function (p) { return !p.incomeBand || p.incomeBand === "unknown"; } },
-    { field: "household", label: "가구 상황", need: M.NEEDS.household, empty: function (p) { return !arr(p.household).length; } },
-    { field: "status", label: "내 상황", need: M.NEEDS.status, empty: function (p) { return !arr(p.status).length; } },
+    { field: "household", label: "가구 상황", need: M.NEEDS.household, empty: function (p) { return !arr(p.household).length && p.tagsDone !== true; } },
+    { field: "status", label: "내 상황", need: M.NEEDS.status, empty: function (p) { return !arr(p.status).length && p.tagsDone !== true; } },
     { field: "gender", label: "성별", need: M.NEEDS.gender, empty: function (p) { return !p.gender; } }
   ];
 

@@ -12,7 +12,7 @@
   HK.emit = function (ev, x) { (subs[ev] || []).forEach(function (fn) { try { fn(x); } catch (e) { root.console && console.error(e); } }); };
 
   var LABEL = {
-    household: { single: "1인 가구", single_parent: "한부모 가족", grandparent: "조손 가족", multi_child: "다자녀 가구", multicultural: "다문화 가족", no_house: "무주택", newcomer: "최근 전입" },
+    household: { child: "아이를 키워요", single: "1인 가구", single_parent: "한부모 가족", grandparent: "조손 가족", multi_child: "다자녀 가구", multicultural: "다문화 가족", no_house: "무주택", newcomer: "최근 전입" },
     status: { youth: "청년", worker: "직장인·근로자", jobseeker: "구직 중", student: "학생", founder: "창업·자영업", pregnant: "임신 중", birth: "출산·입양", infertility: "난임", disabled: "장애", veteran: "보훈 대상", farmer: "농어업인", illness: "질병·치료 중", senior: "만 65세 이상" },
     income: { b50: "중위소득 50% 이하", b75: "중위소득 51~75%", b100: "중위소득 76~100%", b200: "중위소득 101~200%", b200p: "중위소득 200% 초과", unknown: "모르겠어요" },
     gender: { F: "여성", M: "남성" },
@@ -186,8 +186,8 @@
   }
   S.toss = root.HK_PLATFORM === "toss";
   S.base = function () { return S.demo ? S.demo.base : (root.HK_DATA_BASE || "data/"); };
-  /* 토스판에서 빼는 혜택: 대출·융자·이자 지원·보증 상품(앱인토스 정책: 금융상품 관련 서비스 등록 불가) */
-  var LOAN = /대출|융자|이차보전|이자\s?(지원|보전)|보증료|전세보증|신용보증|특례보증|보증서|대부/;
+  /* 토스판에서 빼는 혜택: 대출·융자·이자 지원·보증 상품, 청약·분양(앱인토스 정책: 금융상품·부동산 분양 제한) */
+  var LOAN = /대출|융자|이차보전|이자\s?(지원|보전)|보증료|전세보증|신용보증|특례보증|보증서|대부|햇살론|미소금융|동행론|힐링론|소액금융|소액신용카드|청약|공공분양|특별공급|우선공급/;
   S.isLoan = function (b) { return LOAN.test((b && b.name || "") + " " + (b && b.summary || "")); };
   /* 나뉜 자료(meta.split): '전국' + 가족 프로필 모두의 시도(통합 시도 이름 포함)만 받는다 */
   S.splitKeys = function (meta) {
@@ -276,7 +276,7 @@
   var K_SEEN = "hk.v1.seen";
   function readSeen() { try { var o = JSON.parse(store.getItem(K_SEEN) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
   /* 조건 지문: 저장·진행 상태를 바꿀 때마다 바뀌는 updatedAt 대신 맞춤에 쓰는 조건만 */
-  function condKey() { var p = S.profile; return JSON.stringify([p.birth, p.gender, p.sido, p.sigungu, (p.household || []).slice().sort(), (p.status || []).slice().sort(), p.incomeBand]); }
+  function condKey() { var p = S.profile; return JSON.stringify([p.birth, p.gender, p.sido, p.sigungu, (p.household || []).slice().sort(), (p.status || []).slice().sort(), p.tagsDone === true, p.incomeBand]); }
   function maybeNow() {
     return S.matches().filter(function (m) { var id = m.benefit.id; return m.level === "maybe" && !S.isSaved(id) && !S.trackGet(id); });
   }
